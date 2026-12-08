@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Form Master - Học & Kiểm Tra Dạng Từ Tiếng Anh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 45%, #f5f3ff 100%);
+      min-height: 100vh;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    @keyframes flamePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+    .animate-pop { animation: popIn 0.25s ease-out forwards; }
+    .animate-shake { animation: shake 0.35s ease-in-out; }
+    .animate-flame { animation: flamePulse 1.2s infinite ease-in-out; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-12">
+
+  <!-- TOP NAVIGATION & GAMIFICATION BAR -->
+  <header class="sticky top-0 z-30 glass-card shadow-sm border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center font-extrabold text-lg shadow-md">
+          WF
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">Word Form Master</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Chinh phục biến đổi từ loại Tiếng Anh 7</p>
+        </div>
+      </div>
+
+      <!-- Streak, Best Streak, XP, Sound & Survival Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <!-- Streak Counter -->
+        <div id="streak-badge" class="flex items-center gap-1.5 bg-orange-50 border border-orange-200 px-3 py-1.5 rounded-xl transition-all">
+          <span id="streak-icon" class="text-lg">🔥</span>
+          <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-orange-600 leading-none">Chuỗi</div>
+            <div class="font-extrabold text-sm sm:text-base text-orange-700 leading-tight">
+              <span id="streak-count">0</span>
+              <span id="combo-multiplier" class="ml-1 text-xs bg-orange-500 text-white px-1.5 py-0.5 rounded-md hidden">x2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Best Streak -->
+        <div class="hidden md:flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
+          <span class="text-lg">🏆</span>
+          <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-amber-600 leading-none">Kỷ lục</div>
+            <div id="best-streak-count" class="font-extrabold text-sm sm:text-base text-amber-700 leading-tight">0</div>
+          </div>
+        </div>
+
+        <!-- XP Score -->
+        <div class="flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl">
+          <span class="text-lg">💎</span>
+          <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-indigo-600 leading-none">Điểm XP</div>
+            <div id="xp-count" class="font-extrabold text-sm sm:text-base text-indigo-700 leading-tight">0</div>
+          </div>
+        </div>
+
+        <!-- Survival Mode Toggle -->
+        <button id="survival-toggle-btn" onclick="toggleSurvivalMode()" title="Chế độ Sinh tồn 3 mạng: Sai 3 lần sẽ kết thúc lượt chơi!"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-all bg-white border-slate-200 text-slate-600 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-600">
+          <span id="hearts-display">❤️ Sinh tồn: Tắt</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="sound-btn" onclick="toggleSound()" title="Bật/Tắt âm thanh"
+          class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-5 space-y-5">
+
+    <!-- TOPIC FILTER & MISTAKE REVIEW BAR -->
+    <section class="glass-card rounded-2xl p-4 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0" id="topic-filters">
+          <!-- Topic buttons rendered by JS -->
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="review-mistakes-btn" onclick="startMistakeReview()"
+            class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs sm:text-sm transition-all border border-rose-200">
+            <span>⚠️ Ôn lại câu sai (<span id="mistake-count">0</span>)</span>
+          </button>
+          <span id="word-count-badge" class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-2 rounded-xl">
+            55 nhóm từ
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 LEARNING & GAME MODES NAVIGATION -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+      <button onclick="switchMode('study')" id="tab-study"
+        class="mode-tab flex items-center gap-3 p-3.5 rounded-2xl border-2 text-left transition-all bg-white border-indigo-600 shadow-md">
+        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl shrink-0">📖</div>
+        <div>
+          <div class="font-bold text-sm sm:text-base text-slate-900">1. Bảng Ôn Tập</div>
+          <div class="text-xs text-slate-500">Tra cứu & Tự dò bài</div>
+        </div>
+      </button>
+
+      <button onclick="switchMode('meaning')" id="tab-meaning"
+        class="mode-tab flex items-center gap-3 p-3.5 rounded-2xl border-2 text-left transition-all bg-white/80 border-transparent hover:border-slate-300">
+        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0">🔄</div>
+        <div>
+          <div class="font-bold text-sm sm:text-base text-slate-900">2. Anh ↔ Việt</div>
+          <div class="text-xs text-slate-500">Kiểm tra nghĩa & từ loại</div>
+        </div>
+      </button>
+
+      <button onclick="switchMode('transform')" id="tab-transform"
+        class="mode-tab flex items-center gap-3 p-3.5 rounded-2xl border-2 text-left transition-all bg-white/80 border-transparent hover:border-slate-300">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0">⚡</div>
+        <div>
+          <div class="font-bold text-sm sm:text-base text-slate-900">3. Biến Đổi Từ</div>
+          <div class="text-xs text-slate-500">cook (v) → ____ (n)</div>
+        </div>
+      </button>
+
+      <button onclick="switchMode('context')" id="tab-context"
+        class="mode-tab flex items-center gap-3 p-3.5 rounded-2xl border-2 text-left transition-all bg-white/80 border-transparent hover:border-slate-300">
+        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl shrink-0">✍️</div>
+        <div>
+          <div class="font-bold text-sm sm:text-base text-slate-900">4. Vận Dụng Câu</div>
+          <div class="text-xs text-slate-500">78 câu bài tập ngữ cảnh</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 1: STUDY CARDS & INTERACTIVE REFERENCE TABLE                     -->
+    <!-- ===================================================================== -->
+    <section id="view-study" class="space-y-4 animate-pop">
+      <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="relative flex-1">
+          <input type="text" id="study-search" oninput="renderStudyTable()"
+            placeholder="🔍 Tìm kiếm từ tiếng Anh hoặc nghĩa tiếng Việt..."
+            class="w-full pl-4 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm bg-white" />
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="toggleStudyMask('forms')" id="mask-forms-btn"
+            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all">
+            👁️ Ẩn Dạng Từ (Tự dò)
+          </button>
+          <button onclick="toggleStudyMask('meaning')" id="mask-meaning-btn"
+            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all">
+            👁️ Ẩn Nghĩa Việt
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-800 text-white text-xs sm:text-sm uppercase tracking-wider">
+                <th class="py-3.5 px-4 w-48">Từ gốc (Base word)</th>
+                <th class="py-3.5 px-4">Các dạng từ hữu ích (Useful forms)</th>
+                <th class="py-3.5 px-4 hidden md:table-cell">Ví dụ minh họa (Example)</th>
+              </tr>
+            </thead>
+            <tbody id="study-table-body" class="divide-y divide-slate-200 text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 2: MEANING QUIZ (ENGLISH <-> VIETNAMESE)                         -->
+    <!-- ===================================================================== -->
+    <section id="view-meaning" class="hidden animate-pop">
+      <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-md max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-200/80">
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm font-semibold">
+            <button onclick="setMeaningDirection('en-vi')" id="dir-en-vi" class="px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm">Anh → Việt</button>
+            <button onclick="setMeaningDirection('vi-en')" id="dir-vi-en" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">Việt → Anh</button>
+            <button onclick="setMeaningDirection('mix')" id="dir-mix" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">Trộn ngẫu nhiên</button>
+          </div>
+          <span class="text-xs text-slate-400 hidden sm:inline">Phím tắt: <b>1, 2, 3, 4</b> để chọn • <b>Enter</b> câu tiếp</span>
+        </div>
+
+        <div id="meaning-card" class="text-center space-y-3 mb-7">
+          <span id="meaning-topic-tag" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">
+            Food & Drink
+          </span>
+          <div class="flex items-center justify-center gap-3">
+            <h2 id="meaning-prompt" class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              cooker (n)
+            </h2>
+            <button id="meaning-speak-btn" onclick="speakCurrentMeaningWord()"
+              class="w-10 h-10 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center transition-colors" title="Nghe phát âm">
+              🔊
+            </button>
+          </div>
+          <p id="meaning-subprompt" class="text-sm text-slate-500">Chọn nghĩa tiếng Việt và từ loại chính xác nhất:</p>
+        </div>
+
+        <div id="meaning-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div id="meaning-feedback" class="hidden mt-6 p-4 rounded-2xl border text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 3: WORD FORM BUILDER (cook (v) -> _____ (n))                     -->
+    <!-- ===================================================================== -->
+    <section id="view-transform" class="hidden animate-pop">
+      <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-md max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-200/80">
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm font-semibold">
+            <button onclick="setTransformStyle('typing')" id="tf-style-typing" class="px-3 py-1.5 rounded-lg bg-white text-amber-700 shadow-sm">⌨️ Gõ từ trực tiếp</button>
+            <button onclick="setTransformStyle('choice')" id="tf-style-choice" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">🔘 Trắc nghiệm 4 chọn 1</button>
+          </div>
+          <button onclick="giveTransformHint()" id="tf-hint-btn"
+            class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-bold transition-colors">
+            💡 Gợi ý chữ cái đầu
+          </button>
+        </div>
+
+        <div class="text-center space-y-4 mb-7">
+          <span id="tf-topic-tag" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+            Community Service
+          </span>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 py-3">
+            <div class="bg-slate-100 border-2 border-slate-200 px-5 py-3.5 rounded-2xl min-w-[160px]">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Từ gốc</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center justify-center gap-2">
+                <span id="tf-base-word">donate (v)</span>
+                <button onclick="speakCurrentTransformBase()" class="text-base text-slate-500 hover:text-indigo-600">🔊</button>
+              </div>
+              <div id="tf-base-meaning" class="text-xs text-slate-500 mt-0.5">quyên góp</div>
+            </div>
+
+            <div class="text-2xl font-black text-amber-500 rotate-90 sm:rotate-0">➔</div>
+
+            <div class="bg-amber-50/80 border-2 border-amber-300 px-5 py-3.5 rounded-2xl min-w-[180px]">
+              <div class="text-xs font-semibold text-amber-700 uppercase">Biến đổi sang</div>
+              <div id="tf-target-pos" class="text-xl sm:text-2xl font-extrabold text-amber-900">
+                Danh từ (n)
+              </div>
+              <div id="tf-target-meaning" class="text-xs font-medium text-amber-700 mt-0.5">
+                Nghĩa: sự quyên góp / người quyên góp
+              </div>
+            </div>
+          </div>
+
+          <div id="tf-hint-text" class="text-xs font-mono font-bold text-indigo-600 h-4"></div>
+        </div>
+
+        <div id="tf-typing-area" class="max-w-md mx-auto space-y-3">
+          <div class="flex gap-2">
+            <input type="text" id="tf-input" autocomplete="off" autocapitalize="none" spellcheck="false"
+              placeholder="Nhập dạng từ tiếng Anh..."
+              onkeydown="if(event.key==='Enter') handleTransformSubmit()"
+              class="flex-1 px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-lg font-bold text-center text-slate-900 bg-white" />
+            <button id="tf-submit-btn" onclick="handleTransformSubmit()"
+              class="px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold shadow-sm transition-all">
+              Kiểm tra
+            </button>
+          </div>
+        </div>
+
+        <div id="tf-choice-area" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div id="tf-feedback" class="hidden mt-6 p-4 rounded-2xl border text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 4: SENTENCE CONTEXT COMPLETION (BÀI TẬP VẬN DỤNG NGỮ CẢNH)       -->
+    <!-- ===================================================================== -->
+    <section id="view-context" class="hidden animate-pop">
+      <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-md max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-200/80">
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm font-semibold">
+            <button onclick="setContextStyle('typing')" id="ctx-style-typing" class="px-3 py-1.5 rounded-lg bg-white text-purple-700 shadow-sm">⌨️ Tự điền từ</button>
+            <button onclick="setContextStyle('choice')" id="ctx-style-choice" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">🔘 Trắc nghiệm</button>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <select id="ctx-type-filter" onchange="nextContextQuestion()"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 focus:outline-none">
+              <option value="all">📋 Tất cả dạng bài (78 câu)</option>
+              <option value="wordform">🔤 Chỉ Word Form (63 câu)</option>
+              <option value="present_simple">⏱️ Chỉ Present Simple - Unit 4 (15 câu)</option>
+            </select>
+            <button onclick="giveContextHint()" id="ctx-hint-btn"
+              class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold transition-colors">
+              💡 Gợi ý từ loại
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4 mb-7">
+          <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-5 sm:p-6 text-center space-y-3">
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <span id="ctx-topic-tag" class="px-3 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800">
+                Unit 1 • Ex 14
+              </span>
+              <span id="ctx-exercise-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700">
+                Word Form
+              </span>
+            </div>
+            <p id="ctx-instruction-label" class="text-xs font-bold uppercase tracking-wider text-slate-400">
+              Hoàn thành câu với dạng đúng của từ trong ngoặc
+            </p>
+            <p id="ctx-sentence" class="text-lg sm:text-2xl font-bold text-slate-900 leading-relaxed">
+              Pho is a __________ Vietnamese dish. <span class="text-purple-600">(tradition)</span>
+            </p>
+            <p id="ctx-vi-hint" class="text-sm text-slate-500 italic">
+              Dịch nghĩa: Phở là một món ăn truyền thống của Việt Nam.
+            </p>
+            <div id="ctx-hint-text" class="text-xs font-bold text-purple-700 min-h-[16px]"></div>
+          </div>
+        </div>
+
+        <!-- Typing Input (Supports 1-blank & 2-blank sentences) -->
+        <div id="ctx-typing-area" class="max-w-lg mx-auto space-y-3">
+          <div id="ctx-single-input-wrap" class="flex gap-2">
+            <input type="text" id="ctx-input" autocomplete="off" autocapitalize="none" spellcheck="false"
+              placeholder="Gõ dạng đúng của từ..."
+              onkeydown="if(event.key==='Enter') handleContextSubmit()"
+              class="flex-1 px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-purple-500 focus:outline-none text-lg font-bold text-center text-slate-900 bg-white" />
+            <button id="ctx-submit-btn" onclick="handleContextSubmit()"
+              class="px-6 py-3.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold shadow-sm transition-all">
+              Kiểm tra
+            </button>
+          </div>
+
+          <div id="ctx-double-input-wrap" class="hidden flex-col sm:flex-row gap-2">
+            <input type="text" id="ctx-input-1" autocomplete="off" autocapitalize="none" spellcheck="false"
+              placeholder="Ô trống 1 (trợ động từ)..."
+              onkeydown="if(event.key==='Enter') document.getElementById('ctx-input-2').focus()"
+              class="flex-1 px-3 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-purple-500 focus:outline-none text-base sm:text-lg font-bold text-center text-slate-900 bg-white" />
+            <input type="text" id="ctx-input-2" autocomplete="off" autocapitalize="none" spellcheck="false"
+              placeholder="Ô trống 2 (động từ chính)..."
+              onkeydown="if(event.key==='Enter') handleContextSubmit()"
+              class="flex-1 px-3 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-purple-500 focus:outline-none text-base sm:text-lg font-bold text-center text-slate-900 bg-white" />
+            <button id="ctx-submit-btn-2" onclick="handleContextSubmit()"
+              class="px-6 py-3.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold shadow-sm transition-all shrink-0">
+              Kiểm tra
+            </button>
+          </div>
+        </div>
+
+        <!-- Choice Options -->
+        <div id="ctx-choice-area" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Detailed Grammar Explanation -->
+        <div id="ctx-feedback" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border text-sm space-y-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SURVIVAL GAME OVER MODAL -->
+  <div id="gameover-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl animate-pop space-y-5">
+      <div class="w-16 h-16 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl mx-auto">
+        💔
+      </div>
+      <div>
+        <h3 class="text-2xl font-extrabold text-slate-900">Hết Mạng Sinh Tồn!</h3>
+        <p class="text-sm text-slate-500 mt-1">Bạn đã trả lời sai 3 lần trong thử thách sinh tồn.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+        <div>
+          <div class="text-xs text-slate-500 font-semibold">Chuỗi cao nhất</div>
+          <div id="modal-best-streak" class="text-xl font-extrabold text-orange-600">0 🔥</div>
+        </div>
+        <div>
+          <div class="text-xs text-slate-500 font-semibold">Tổng điểm XP</div>
+          <div id="modal-xp" class="text-xl font-extrabold text-indigo-600">0 💎</div>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button onclick="restartSurvival()"
+          class="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-sm transition-all">
+          🔄 Chơi lại ngay
+        </button>
+        <button onclick="closeGameoverModal()"
+          class="flex-1 py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition-all">
+          Tắt chế độ Sinh tồn
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE WORD FORM DATABASE (ALL 6 TOPICS FROM USER DOCUMENTS)
+    // =========================================================================
+    const TOPICS = [
+      { id: 'all', label: 'Tất cả (6 chủ đề)', icon: '🌟' },
+      { id: 'food', label: '1. Food & Drink', icon: '🍜' },
+      { id: 'community', label: '2. Community Service', icon: '🤝' },
+      { id: 'health', label: '3. Healthy Living', icon: '🥗' },
+      { id: 'hobbies', label: '4. Hobbies', icon: '🎨' },
+      { id: 'arts', label: '5. Music & Arts', icon: '🎵' },
+      { id: 'school', label: '6. School & Education', icon: '🏫' }
+    ];
+
+    const POS_LABELS = {
+      'n': 'Danh từ (n)',
+      'v': 'Động từ (v)',
+      'adj': 'Tính từ (adj)',
+      'adv': 'Trạng từ (adv)',
+      'v/n': 'Động từ / Danh từ (v/n)',
+      'n/v': 'Danh từ / Động từ (n/v)',
+      'adj/n': 'Tính từ / Danh từ (adj/n)',
+      'past': 'Quá khứ đơn (past)'
+    };
+
+    const WORD_FAMILIES = [
+      // --- TOPIC 1: FOOD & DRINK ---
+      {
+        id: 'food_cook', topic: 'food', base: 'cook', basePos: 'v', baseVi: 'nấu ăn',
+        example: 'My father likes cooking dinner.',
+        forms: [
+          { word: 'cooker', pos: 'n', vi: 'nồi cơm điện, bếp nấu' },
+          { word: 'cooking', pos: 'n', vi: 'việc nấu nướng, ẩm thực' },
+          { word: 'cooked', pos: 'adj', vi: 'đã được nấu chín' }
+        ]
+      },
+      {
+        id: 'food_tradition', topic: 'food', base: 'tradition', basePos: 'n', baseVi: 'truyền thống',
+        example: 'Pho is a traditional Vietnamese dish.',
+        forms: [
+          { word: 'traditional', pos: 'adj', vi: 'thuộc về truyền thống' },
+          { word: 'traditionally', pos: 'adv', vi: 'theo truyền thống' }
+        ]
+      },
+      {
+        id: 'food_taste', topic: 'food', base: 'taste', basePos: 'n/v', baseVi: 'vị giác / nếm',
+        example: 'The broth tastes delicious.',
+        forms: [
+          { word: 'tasty', pos: 'adj', vi: 'ngon miệng, đậm đà' },
+          { word: 'tasteless', pos: 'adj', vi: 'nhạt nhẽo, vô vị' }
+        ]
+      },
+      {
+        id: 'food_salt', topic: 'food', base: 'salt', basePos: 'n', baseVi: 'muối',
+        example: 'This soup is too salty.',
+        forms: [
+          { word: 'salty', pos: 'adj', vi: 'mặn, có vị muối' }
+        ]
+      },
+      {
+        id: 'food_sugar', topic: 'food', base: 'sugar', basePos: 'n', baseVi: 'đường',
+        example: 'Sugary drinks are not healthy.',
+        forms: [
+          { word: 'sugary', pos: 'adj', vi: 'có đường, ngọt' }
+        ]
+      },
+      {
+        id: 'food_fry', topic: 'food', base: 'fry', basePos: 'v', baseVi: 'chiên, rán',
+        example: 'Fried tofu is my favourite dish.',
+        forms: [
+          { word: 'fried', pos: 'adj', vi: 'được chiên, rán' }
+        ]
+      },
+      {
+        id: 'food_boil', topic: 'food', base: 'boil', basePos: 'v', baseVi: 'luộc, đun sôi',
+        example: 'Boiled vegetables are good for health.',
+        forms: [
+          { word: 'boiled', pos: 'adj', vi: 'được luộc chín' }
+        ]
+      },
+      {
+        id: 'food_serve', topic: 'food', base: 'serve', basePos: 'v', baseVi: 'phục vụ, dọn món',
+        example: 'Restaurants serve many dishes.',
+        forms: [
+          { word: 'service', pos: 'n', vi: 'dịch vụ, sự phục vụ' },
+          { word: 'server', pos: 'n', vi: 'người phục vụ, bồi bàn' }
+        ]
+      },
+      {
+        id: 'food_favour', topic: 'food', base: 'favour', basePos: 'n/v', baseVi: 'sự yêu thích / ủng hộ',
+        example: 'My favourite drink is green tea.',
+        forms: [
+          { word: 'favourite', pos: 'adj/n', vi: 'yêu thích / món yêu thích' },
+          { word: 'favourable', pos: 'adj', vi: 'thuận lợi, có thiện chí' }
+        ]
+      },
+
+      // --- TOPIC 2: COMMUNITY SERVICE ---
+      {
+        id: 'comm_volunteer', topic: 'community', base: 'volunteer', basePos: 'v/n', baseVi: 'tình nguyện / tình nguyện viên',
+        example: 'Volunteer activities help students develop kindness.',
+        forms: [
+          { word: 'voluntary', pos: 'adj', vi: 'tự nguyện, tình nguyện' },
+          { word: 'voluntarily', pos: 'adv', vi: 'một cách tự nguyện' },
+          { word: 'volunteerism', pos: 'n', vi: 'hoạt động tình nguyện' }
+        ]
+      },
+      {
+        id: 'comm_donate', topic: 'community', base: 'donate', basePos: 'v', baseVi: 'quyên góp, hiến tặng',
+        example: 'Our class made a donation of books.',
+        forms: [
+          { word: 'donation', pos: 'n', vi: 'sự quyên góp, món quà tặng' },
+          { word: 'donor', pos: 'n', vi: 'người quyên góp, người hiến tặng' }
+        ]
+      },
+      {
+        id: 'comm_collect', topic: 'community', base: 'collect', basePos: 'v', baseVi: 'thu gom, sưu tầm',
+        example: 'We collected old paper for recycling.',
+        forms: [
+          { word: 'collection', pos: 'n', vi: 'bộ sưu tập, sự thu gom' },
+          { word: 'collector', pos: 'n', vi: 'người sưu tầm, người thu gom' }
+        ]
+      },
+      {
+        id: 'comm_help', topic: 'community', base: 'help', basePos: 'v/n', baseVi: 'giúp đỡ / sự giúp đỡ',
+        example: 'It is helpful to teach younger students.',
+        forms: [
+          { word: 'helpful', pos: 'adj', vi: 'hữu ích, hay giúp đỡ' },
+          { word: 'helpless', pos: 'adj', vi: 'bất lực, vô vọng' },
+          { word: 'helpfully', pos: 'adv', vi: 'một cách hữu ích' }
+        ]
+      },
+      {
+        id: 'comm_teach', topic: 'community', base: 'teach', basePos: 'v', baseVi: 'dạy học',
+        example: 'They taught English to children last summer.',
+        forms: [
+          { word: 'teacher', pos: 'n', vi: 'giáo viên' },
+          { word: 'teaching', pos: 'n', vi: 'nghề dạy học, việc giảng dạy' },
+          { word: 'taught', pos: 'past', vi: 'đã dạy (quá khứ của teach)' }
+        ]
+      },
+      {
+        id: 'comm_care', topic: 'community', base: 'care', basePos: 'n/v', baseVi: 'sự chăm sóc / quan tâm',
+        example: 'Volunteers should work carefully.',
+        forms: [
+          { word: 'careful', pos: 'adj', vi: 'cẩn thận' },
+          { word: 'careless', pos: 'adj', vi: 'bất cẩn, cẩu thả' },
+          { word: 'carefully', pos: 'adv', vi: 'một cách cẩn thận' }
+        ]
+      },
+      {
+        id: 'comm_use', topic: 'community', base: 'use', basePos: 'v/n', baseVi: 'sử dụng / công dụng',
+        example: 'Used paper can become notebooks.',
+        forms: [
+          { word: 'useful', pos: 'adj', vi: 'hữu ích, có ích' },
+          { word: 'useless', pos: 'adj', vi: 'vô ích' },
+          { word: 'used', pos: 'adj', vi: 'đã qua sử dụng' }
+        ]
+      },
+      {
+        id: 'comm_recycle', topic: 'community', base: 'recycle', basePos: 'v', baseVi: 'tái chế',
+        example: 'Recycling bottles helps the environment.',
+        forms: [
+          { word: 'recycling', pos: 'n', vi: 'việc tái chế' },
+          { word: 'recyclable', pos: 'adj', vi: 'có thể tái chế được' }
+        ]
+      },
+      {
+        id: 'comm_protect', topic: 'community', base: 'protect', basePos: 'v', baseVi: 'bảo vệ',
+        example: 'Tree planting protects the environment.',
+        forms: [
+          { word: 'protection', pos: 'n', vi: 'sự bảo vệ' },
+          { word: 'protective', pos: 'adj', vi: 'có tính bảo vệ, che chở' }
+        ]
+      },
+
+      // --- TOPIC 3: HEALTHY LIVING ---
+      {
+        id: 'health_health', topic: 'health', base: 'health', basePos: 'n', baseVi: 'sức khỏe',
+        example: 'Eating vegetables is healthy.',
+        forms: [
+          { word: 'healthy', pos: 'adj', vi: 'khỏe mạnh, lành mạnh' },
+          { word: 'unhealthy', pos: 'adj', vi: 'không lành mạnh, ốm yếu' },
+          { word: 'healthily', pos: 'adv', vi: 'một cách lành mạnh' }
+        ]
+      },
+      {
+        id: 'health_activity', topic: 'health', base: 'activity', basePos: 'n', baseVi: 'hoạt động',
+        example: 'Being active helps us stay fit.',
+        forms: [
+          { word: 'active', pos: 'adj', vi: 'năng động, tích cực' },
+          { word: 'actively', pos: 'adv', vi: 'một cách năng động' },
+          { word: 'inactive', pos: 'adj', vi: 'thụ động, thiếu vận động' }
+        ]
+      },
+      {
+        id: 'health_fit', topic: 'health', base: 'fit', basePos: 'adj', baseVi: 'cân đối, khỏe khoắn',
+        example: 'Cycling improves your fitness.',
+        forms: [
+          { word: 'fitness', pos: 'n', vi: 'thể lực, sự cân đối' },
+          { word: 'unfit', pos: 'adj', vi: 'không cân đối, yếu sức' }
+        ]
+      },
+      {
+        id: 'health_affect', topic: 'health', base: 'affect', basePos: 'v', baseVi: 'ảnh hưởng, tác động',
+        example: 'Sleep affects our health.',
+        forms: [
+          { word: 'effect', pos: 'n', vi: 'tác động, hiệu quả' },
+          { word: 'effective', pos: 'adj', vi: 'có hiệu quả' },
+          { word: 'effectively', pos: 'adv', vi: 'một cách hiệu quả' }
+        ]
+      },
+      {
+        id: 'health_avoid', topic: 'health', base: 'avoid', basePos: 'v', baseVi: 'tránh, phòng tránh',
+        example: 'Some health problems are avoidable.',
+        forms: [
+          { word: 'avoidance', pos: 'n', vi: 'sự tránh né' },
+          { word: 'avoidable', pos: 'adj', vi: 'có thể phòng tránh được' }
+        ]
+      },
+      {
+        id: 'health_sunburn', topic: 'health', base: 'sunburn', basePos: 'n', baseVi: 'sự cháy nắng',
+        example: 'My skin is sunburnt after the trip.',
+        forms: [
+          { word: 'sunburnt', pos: 'adj', vi: 'bị cháy nắng' }
+        ]
+      },
+      {
+        id: 'health_condition', topic: 'health', base: 'condition', basePos: 'n', baseVi: 'tình trạng, điều kiện',
+        example: 'Acne is a common skin condition.',
+        forms: [
+          { word: 'conditional', pos: 'adj', vi: 'có điều kiện' },
+          { word: 'conditionally', pos: 'adv', vi: 'một cách có điều kiện' }
+        ]
+      },
+      {
+        id: 'health_danger', topic: 'health', base: 'danger', basePos: 'n', baseVi: 'sự nguy hiểm',
+        example: 'Do not exercise dangerously.',
+        forms: [
+          { word: 'dangerous', pos: 'adj', vi: 'nguy hiểm' },
+          { word: 'dangerously', pos: 'adv', vi: 'một cách nguy hiểm' }
+        ]
+      },
+      {
+        id: 'health_energy', topic: 'health', base: 'energy', basePos: 'n', baseVi: 'năng lượng',
+        example: 'Breakfast gives us energy.',
+        forms: [
+          { word: 'energetic', pos: 'adj', vi: 'tràn đầy năng lượng, năng nổ' },
+          { word: 'energetically', pos: 'adv', vi: 'một cách đầy năng lượng' }
+        ]
+      },
+
+      // --- TOPIC 4: HOBBIES ---
+      {
+        id: 'hob_collect', topic: 'hobbies', base: 'collect', basePos: 'v', baseVi: 'sưu tầm',
+        example: 'My coin collection is from many countries.',
+        forms: [
+          { word: 'collection', pos: 'n', vi: 'bộ sưu tập' },
+          { word: 'collector', pos: 'n', vi: 'nhà sưu tầm' },
+          { word: 'collectible', pos: 'adj', vi: 'đáng để sưu tầm' }
+        ]
+      },
+      {
+        id: 'hob_create', topic: 'hobbies', base: 'create', basePos: 'v', baseVi: 'sáng tạo, tạo ra',
+        example: 'Building dollhouses develops creativity.',
+        forms: [
+          { word: 'creative', pos: 'adj', vi: 'sáng tạo' },
+          { word: 'creativity', pos: 'n', vi: 'sự sáng tạo, óc sáng tạo' },
+          { word: 'creatively', pos: 'adv', vi: 'một cách sáng tạo' }
+        ]
+      },
+      {
+        id: 'hob_interest', topic: 'hobbies', base: 'interest', basePos: 'n/v', baseVi: 'sự thích thú / làm quan tâm',
+        example: 'I am interested in reading books.',
+        forms: [
+          { word: 'interested', pos: 'adj', vi: 'cảm thấy hứng thú (chỉ người)' },
+          { word: 'interesting', pos: 'adj', vi: 'thú vị, hấp dẫn (chỉ vật/việc)' },
+          { word: 'interestingly', pos: 'adv', vi: 'một cách thú vị' }
+        ]
+      },
+      {
+        id: 'hob_garden', topic: 'hobbies', base: 'garden', basePos: 'n/v', baseVi: 'khu vườn / làm vườn',
+        example: 'Gardening is good for families.',
+        forms: [
+          { word: 'gardening', pos: 'n', vi: 'việc làm vườn' },
+          { word: 'gardener', pos: 'n', vi: 'người làm vườn' }
+        ]
+      },
+      {
+        id: 'hob_ride', topic: 'hobbies', base: 'ride', basePos: 'v', baseVi: 'cưỡi (ngựa), đạp (xe)',
+        example: 'Horse riding helps you become stronger.',
+        forms: [
+          { word: 'rider', pos: 'n', vi: 'người cưỡi ngựa / người đi xe' },
+          { word: 'riding', pos: 'n', vi: 'môn cưỡi ngựa / việc đi xe' }
+        ]
+      },
+      {
+        id: 'hob_use', topic: 'hobbies', base: 'use', basePos: 'v/n', baseVi: 'sử dụng / lợi ích',
+        example: 'Hobbies are useful for students.',
+        forms: [
+          { word: 'useful', pos: 'adj', vi: 'hữu ích' },
+          { word: 'useless', pos: 'adj', vi: 'vô ích' },
+          { word: 'usefully', pos: 'adv', vi: 'một cách hữu ích' }
+        ]
+      },
+      {
+        id: 'hob_music', topic: 'hobbies', base: 'music', basePos: 'n', baseVi: 'âm nhạc',
+        example: 'She plays a musical instrument.',
+        forms: [
+          { word: 'musical', pos: 'adj', vi: 'thuộc về âm nhạc, du dương' },
+          { word: 'musician', pos: 'n', vi: 'nhạc sĩ, nhạc công' }
+        ]
+      },
+      {
+        id: 'hob_benefit', topic: 'hobbies', base: 'benefit', basePos: 'n/v', baseVi: 'lợi ích / đem lại lợi ích',
+        example: 'A hobby can be beneficial to your health.',
+        forms: [
+          { word: 'beneficial', pos: 'adj', vi: 'có lợi, bổ ích' },
+          { word: 'beneficially', pos: 'adv', vi: 'một cách có lợi' }
+        ]
+      },
+
+      // --- TOPIC 5: MUSIC & ARTS ---
+      {
+        id: 'art_music', topic: 'arts', base: 'music', basePos: 'n', baseVi: 'âm nhạc',
+        example: 'She can play a musical instrument.',
+        forms: [
+          { word: 'musical', pos: 'adj', vi: 'thuộc âm nhạc' },
+          { word: 'musician', pos: 'n', vi: 'nhạc công, nhạc sĩ' }
+        ]
+      },
+      {
+        id: 'art_art', topic: 'arts', base: 'art', basePos: 'n', baseVi: 'nghệ thuật, mỹ thuật',
+        example: 'This school has many artistic activities.',
+        forms: [
+          { word: 'artist', pos: 'n', vi: 'nghệ sĩ, họa sĩ' },
+          { word: 'artistic', pos: 'adj', vi: 'có tính nghệ thuật, khéo léo' },
+          { word: 'artistically', pos: 'adv', vi: 'một cách nghệ thuật' }
+        ]
+      },
+      {
+        id: 'art_paint', topic: 'arts', base: 'paint', basePos: 'v/n', baseVi: 'vẽ tranh / sơn',
+        example: 'The painter showed us a beautiful painting.',
+        forms: [
+          { word: 'painting', pos: 'n', vi: 'bức tranh, hội họa' },
+          { word: 'painter', pos: 'n', vi: 'họa sĩ' }
+        ]
+      },
+      {
+        id: 'art_compose', topic: 'arts', base: 'compose', basePos: 'v', baseVi: 'sáng tác (nhạc/thơ)',
+        example: 'Van Cao was a famous composer.',
+        forms: [
+          { word: 'composer', pos: 'n', vi: 'nhà soạn nhạc' },
+          { word: 'composition', pos: 'n', vi: 'tác phẩm âm nhạc, bài luận' }
+        ]
+      },
+      {
+        id: 'art_perform', topic: 'arts', base: 'perform', basePos: 'v', baseVi: 'biểu diễn, trình diễn',
+        example: 'The performers gave a wonderful performance.',
+        forms: [
+          { word: 'performance', pos: 'n', vi: 'buổi biểu diễn, màn trình diễn' },
+          { word: 'performer', pos: 'n', vi: 'người biểu diễn, nghệ sĩ trình diễn' }
+        ]
+      },
+      {
+        id: 'art_tradition', topic: 'arts', base: 'tradition', basePos: 'n', baseVi: 'truyền thống',
+        example: 'Water puppetry is a traditional art form.',
+        forms: [
+          { word: 'traditional', pos: 'adj', vi: 'truyền thống' },
+          { word: 'traditionally', pos: 'adv', vi: 'theo truyền thống' }
+        ]
+      },
+      {
+        id: 'art_origin', topic: 'arts', base: 'origin', basePos: 'n', baseVi: 'nguồn gốc, xuất xứ',
+        example: 'Water puppetry originated in the North.',
+        forms: [
+          { word: 'originate', pos: 'v', vi: 'bắt nguồn, khởi nguồn' },
+          { word: 'original', pos: 'adj', vi: 'nguyên bản, độc đáo' },
+          { word: 'originally', pos: 'adv', vi: 'ban đầu, về nguồn gốc' }
+        ]
+      },
+      {
+        id: 'art_invite', topic: 'arts', base: 'invite', basePos: 'v', baseVi: 'mời',
+        example: 'I received an invitation to the concert.',
+        forms: [
+          { word: 'invitation', pos: 'n', vi: 'lời mời, thiệp mời' },
+          { word: 'invited', pos: 'adj', vi: 'được mời' }
+        ]
+      },
+      {
+        id: 'art_decide', topic: 'arts', base: 'decide', basePos: 'v', baseVi: 'quyết định',
+        example: 'We finally came to a decision.',
+        forms: [
+          { word: 'decision', pos: 'n', vi: 'sự quyết định' },
+          { word: 'decisive', pos: 'adj', vi: 'quyết đoán, mang tính quyết định' }
+        ]
+      },
+      {
+        id: 'art_different', topic: 'arts', base: 'different', basePos: 'adj', baseVi: 'khác nhau',
+        example: 'There is a big difference between the two photos.',
+        forms: [
+          { word: 'difference', pos: 'n', vi: 'sự khác biệt' },
+          { word: 'differently', pos: 'adv', vi: 'một cách khác biệt' }
+        ]
+      },
+
+      // --- TOPIC 6: SCHOOL & EDUCATION ---
+      {
+        id: 'sch_visit', topic: 'school', base: 'visit', basePos: 'v/n', baseVi: 'thăm quan / chuyến thăm',
+        example: 'The visitors are from Australia.',
+        forms: [
+          { word: 'visitor', pos: 'n', vi: 'khách thăm quan, du khách' },
+          { word: 'visiting', pos: 'adj/n', vi: 'đến thăm / việc thăm quan' }
+        ]
+      },
+      {
+        id: 'sch_prepare', topic: 'school', base: 'prepare', basePos: 'v', baseVi: 'chuẩn bị',
+        example: 'We need careful preparation for the school trip.',
+        forms: [
+          { word: 'preparation', pos: 'n', vi: 'sự chuẩn bị' },
+          { word: 'prepared', pos: 'adj', vi: 'đã sẵn sàng, được chuẩn bị' }
+        ]
+      },
+      {
+        id: 'sch_examine', topic: 'school', base: 'examine', basePos: 'v', baseVi: 'kiểm tra, khảo thí',
+        example: 'The entrance examination is difficult.',
+        forms: [
+          { word: 'examination', pos: 'n', vi: 'kỳ thi, bài kiểm tra' },
+          { word: 'examiner', pos: 'n', vi: 'giám khảo, người chấm thi' }
+        ]
+      },
+      {
+        id: 'sch_educate', topic: 'school', base: 'educate', basePos: 'v', baseVi: 'giáo dục, đào tạo',
+        example: 'School trips can be educational.',
+        forms: [
+          { word: 'education', pos: 'n', vi: 'nền giáo dục, sự giáo dục' },
+          { word: 'educational', pos: 'adj', vi: 'mang tính giáo dục' }
+        ]
+      },
+      {
+        id: 'sch_facilitate', topic: 'school', base: 'facilitate', basePos: 'v', baseVi: 'tạo điều kiện thuận lợi',
+        example: 'The school has modern facilities.',
+        forms: [
+          { word: 'facility', pos: 'n', vi: 'tiện nghi, thiết bị (số ít)' },
+          { word: 'facilities', pos: 'n', vi: 'cơ sở vật chất (số nhiều)' }
+        ]
+      },
+      {
+        id: 'sch_garden', topic: 'school', base: 'garden', basePos: 'n/v', baseVi: 'khu vườn / làm vườn',
+        example: 'Students enjoy gardening in the school garden.',
+        forms: [
+          { word: 'gardening', pos: 'n', vi: 'việc làm vườn' },
+          { word: 'gardener', pos: 'n', vi: 'người làm vườn' }
+        ]
+      },
+      {
+        id: 'sch_activity', topic: 'school', base: 'activity', basePos: 'n', baseVi: 'hoạt động',
+        example: 'Outdoor activities make students active.',
+        forms: [
+          { word: 'active', pos: 'adj', vi: 'năng động, tích cực' },
+          { word: 'actively', pos: 'adv', vi: 'một cách năng động' }
+        ]
+      },
+      {
+        id: 'sch_locate', topic: 'school', base: 'locate', basePos: 'v', baseVi: 'xác định vị trí, đặt ở',
+        example: 'The school is located in Hue.',
+        forms: [
+          { word: 'location', pos: 'n', vi: 'vị trí, địa điểm' },
+          { word: 'located', pos: 'adj', vi: 'tọa lạc, nằm ở' }
+        ]
+      },
+      {
+        id: 'sch_fame', topic: 'school', base: 'fame', basePos: 'n', baseVi: 'danh tiếng, tiếng tăm',
+        example: 'Quoc Hoc - Hue is famous in Viet Nam.',
+        forms: [
+          { word: 'famous', pos: 'adj', vi: 'nổi tiếng' },
+          { word: 'famously', pos: 'adv', vi: 'một cách nổi tiếng' }
+        ]
+      },
+      {
+        id: 'sch_intelligent', topic: 'school', base: 'intelligent', basePos: 'adj', baseVi: 'thông minh',
+        example: 'Gifted students are hard-working and intelligent.',
+        forms: [
+          { word: 'intelligence', pos: 'n', vi: 'trí thông minh, sự thông minh' },
+          { word: 'intelligently', pos: 'adv', vi: 'một cách thông minh' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. SENTENCE CONTEXT BANK (ALL 78 WORKSHEET QUESTIONS)
+    // =========================================================================
+    const CONTEXT_QUESTIONS = [
+      // --- UNIT 1: FOOD & DRINK - EXERCISE 14 (10 QUESTIONS) ---
+      {
+        id: 'u1_ex14_1', topic: 'food', category: 'wordform', source: 'Unit 1 • Ex 14 (#1)',
+        base: 'tradition', answer: ['traditional'], posHint: 'Tính từ (adj)',
+        sentence: 'Pho is a __________ Vietnamese dish. (tradition)',
+        vi: 'Phở là một món ăn truyền thống của Việt Nam.',
+        explain: 'Trước cụm danh từ "Vietnamese dish" cần một tính từ bổ nghĩa → <b>traditional</b> (thuộc về truyền thống).'
+      },
+      {
+        id: 'u1_ex14_2', topic: 'food', category: 'wordform', source: 'Unit 1 • Ex 14 (#2)',
+        base: 'taste', answer: ['tasty'], posHint: 'Tính từ (adj)',
+        sentence: 'The broth is very __________ because cooks stew bones for hours. (taste)',
+        vi: 'Nước dùng rất đậm đà ngon miệng vì các đầu bếp ninh xương trong nhiều giờ.',
+        explain: 'Sau động từ "is" và trạng từ mức độ "very" cần một tính từ mang nghĩa tích cực → <b>tasty</b> (ngon miệng).'
+      },
+      {
+        id: 'u1_ex14_3', topic: 'food', category: 'wordform', source: 'Unit 1 • Ex 14 (#3)',
+        base: 'salt', answer: ['salty'], posHint: 'Tính từ (adj)',
+        sentence: 'This soup is too __________. Please add more water. (salt)',
+        vi: 'Món súp này quá mặn. Làm ơn cho thêm nước vào.',
+        explain: 'Sau động từ to be "is" và trạng từ "too" cần một tính từ → <b>salty</b> (mặn).'
+      },
+      {
+        id: 'u1_ex14_4', topic: 'food', category: 'wordform', source: 'Unit 1 • Ex 14 (#4)',
+        base: 'cook', answer: ['cooking'], posHint: 'Danh từ (n)',
+        sentence: 'My mother does the __________ for our family every day. (cook)',
+        vi: 'Mẹ tôi đảm nhận việc nấu ăn cho gia đình chúng tôi mỗi ngày.',
+        explain: 'Cụm từ cố định "do the cooking" (làm công việc nấu nướng), sau mạo từ "the" cần danh từ chỉ hoạt động → <b>cooking</b>.'
+      },
+      {
+        id: 'u1_ex14_5', topic: 'food', category: 'wordform', source: 'Unit 1 • Ex 14 (#5)',
+        base: 'serve', answer: ['service'], posHint: 'Danh từ (n)',
+        sentence: 'A good restaurant should give good __________. (serve)',
+        vi: 'Một nhà hàng tốt nên mang lại dịch vụ phục vụ tốt.',
+        explain: 'Sau tính từ "good" cần một danh từ làm tân ngữ cho động từ "give" → <b>service</b> (dịch vụ).'
+      },
+      {
+        id: 'u1_ex14_6', topic: 'food', category: 'wordform', source: 'Unit 1 • Ex 14 (#6)',
+        base: 'ingredient', answer: ['ingredients'], posHint: 'Danh từ số nhiều (n)',
+        sentence: 'Pork and beef are popular __________ in many dishes. (ingredient)',
+        vi: 'Thịt lợn và thịt bò là những nguyên liệu phổ biến trong nhiều món ăn.',
+        explain: 'Chủ ngữ số nhiều "Pork and beef are..." và tính từ "popular" → cần danh từ số nhiều <b>ingredients</b> (các nguyên liệu).'
+      },
+      {
+        id: 'u1_ex14_7', topic: 'food', category: 'wordform', source: 'Unit 1 • Ex 14 (#7)',
+        base: 'fry', answer: ['fried'], posHint: 'Tính từ (adj)',
+        sentence: 'I like __________ tofu with rice. (fry)',
+        vi: 'Tôi thích đậu phụ rán ăn cùng với cơm.',
+        explain: 'Trước danh từ "tofu" cần một tính từ miêu tả cách chế biến → <b>fried</b> (được chiên/rán).'
+      },
+      {
+        id: 'u1_ex14_8', topic: 'food', category: 'wordform', source: 'Unit 1 • Ex 14 (#8)',
+        base: 'difference', answer: ['different'], posHint: 'Tính từ (adj)',
+        sentence: 'The menu has many __________ dishes. (difference)',
+        vi: 'Thực đơn có rất nhiều món ăn khác nhau.',
+        explain: 'Sau lượng từ "many" và trước danh từ "dishes" cần một tính từ bổ nghĩa → <b>different</b> (khác nhau).'
+      },
+      {
+        id: 'u1_ex14_9', topic: 'food', category: 'wordform', source: 'Unit 1 • Ex 14 (#9)',
+        base: 'favour', answer: ['favourite'], posHint: 'Tính từ (adj)',
+        sentence: 'Orange juice is my __________ drink. (favour)',
+        vi: 'Nước cam là đồ uống yêu thích của tôi.',
+        explain: 'Sau tính từ sở hữu "my" và trước danh từ "drink" cần một tính từ → <b>favourite</b> (yêu thích).'
+      },
+      {
+        id: 'u1_ex14_10', topic: 'food', category: 'wordform', source: 'Unit 1 • Ex 14 (#10)',
+        base: 'sugar', answer: ['sugary'], posHint: 'Tính từ (adj)',
+        sentence: 'Too much __________ food is not good for us. (sugar)',
+        vi: 'Quá nhiều đồ ăn chứa đường không tốt cho chúng ta.',
+        explain: 'Trước danh từ không đếm được "food" cần một tính từ bổ nghĩa → <b>sugary</b> (có nhiều đường, ngọt).'
+      },
+
+      // --- UNIT 6: SCHOOL & EDUCATION - EXERCISE 13 (10 QUESTIONS) ---
+      {
+        id: 'u6_ex13_1', topic: 'school', category: 'wordform', source: 'Unit 6 • Ex 13 (#1)',
+        base: 'facilitate', answer: ['facilities'], posHint: 'Danh từ số nhiều (n)',
+        sentence: 'This school has many modern __________. (facilitate)',
+        vi: 'Ngôi trường này có nhiều cơ sở vật chất hiện đại.',
+        explain: 'Sau "many modern" cần một danh từ đếm được số nhiều chỉ trang thiết bị → <b>facilities</b> (cơ sở vật chất).'
+      },
+      {
+        id: 'u6_ex13_2', topic: 'school', category: 'wordform', source: 'Unit 6 • Ex 13 (#2)',
+        base: 'visit', answer: ['visitors', 'visitor'], posHint: 'Danh từ chỉ người (n)',
+        sentence: 'The __________ will arrive at 8 a.m. tomorrow. (visit)',
+        vi: 'Những vị khách tham quan sẽ đến vào lúc 8 giờ sáng ngày mai.',
+        explain: 'Sau mạo từ "The" và trước động từ "will arrive" cần danh từ chỉ người → <b>visitors</b> (hoặc <b>visitor</b>).'
+      },
+      {
+        id: 'u6_ex13_3', topic: 'school', category: 'wordform', source: 'Unit 6 • Ex 13 (#3)',
+        base: 'prepare', answer: ['preparation'], posHint: 'Danh từ (n)',
+        sentence: 'Our school trip needs careful __________. (prepare)',
+        vi: 'Chuyến đi dã ngoại của trường chúng tôi cần sự chuẩn bị kỹ lưỡng.',
+        explain: 'Sau động từ "needs" và tính từ "careful" cần một danh từ → <b>preparation</b> (sự chuẩn bị).'
+      },
+      {
+        id: 'u6_ex13_4', topic: 'school', category: 'wordform', source: 'Unit 6 • Ex 13 (#4)',
+        base: 'examine', answer: ['examination'], posHint: 'Danh từ (n)',
+        sentence: 'The entrance __________ is not easy for students. (examine)',
+        vi: 'Kỳ thi tuyển sinh đầu vào không hề dễ dàng đối với học sinh.',
+        explain: 'Cụm danh từ "entrance examination" (kỳ thi đầu vào), đứng trước động từ số ít "is" → <b>examination</b>.'
+      },
+      {
+        id: 'u6_ex13_5', topic: 'school', category: 'wordform', source: 'Unit 6 • Ex 13 (#5)',
+        base: 'education', answer: ['educational'], posHint: 'Tính từ (adj)',
+        sentence: 'School trips are useful and __________ for children. (education)',
+        vi: 'Các chuyến đi thực tế của trường rất hữu ích và mang tính giáo dục cho trẻ em.',
+        explain: 'Liên từ "and" nối hai từ cùng loại với tính từ "useful" → cần tính từ <b>educational</b> (mang tính giáo dục).'
+      },
+      {
+        id: 'u6_ex13_6', topic: 'school', category: 'wordform', source: 'Unit 6 • Ex 13 (#6)',
+        base: 'fame', answer: ['famous'], posHint: 'Tính từ (adj)',
+        sentence: 'Quoc Hoc - Hue is a __________ school in Viet Nam. (fame)',
+        vi: 'Quốc Học - Huế là một ngôi trường nổi tiếng ở Việt Nam.',
+        explain: 'Sau mạo từ "a" và trước danh từ "school" cần một tính từ → <b>famous</b> (nổi tiếng).'
+      },
+      {
+        id: 'u6_ex13_7', topic: 'school', category: 'wordform', source: 'Unit 6 • Ex 13 (#7)',
+        base: 'intelligence', answer: ['intelligent'], posHint: 'Tính từ (adj)',
+        sentence: 'The students are hard-working and __________. (intelligence)',
+        vi: 'Các học sinh đều chăm chỉ và thông minh.',
+        explain: 'Sau "are" và song song với tính từ "hard-working" cần một tính từ → <b>intelligent</b> (thông minh).'
+      },
+      {
+        id: 'u6_ex13_8', topic: 'school', category: 'wordform', source: 'Unit 6 • Ex 13 (#8)',
+        base: 'active', answer: ['activities'], posHint: 'Danh từ số nhiều (n)',
+        sentence: 'Outdoor __________ make students healthier. (active)',
+        vi: 'Các hoạt động ngoài trời giúp học sinh khỏe mạnh hơn.',
+        explain: 'Sau tính từ "Outdoor" và trước động từ chia số nhiều "make" cần danh từ số nhiều → <b>activities</b> (các hoạt động).'
+      },
+      {
+        id: 'u6_ex13_9', topic: 'school', category: 'wordform', source: 'Unit 6 • Ex 13 (#9)',
+        base: 'locate', answer: ['located'], posHint: 'Tính từ / Phân từ (adj)',
+        sentence: 'The school is __________ on Hung Vuong Street. (locate)',
+        vi: 'Ngôi trường tọa lạc trên đường Hùng Vương.',
+        explain: 'Cấu trúc "be located + giới từ chỉ nơi chốn" → dùng tính từ/phân từ <b>located</b> (nằm ở, tọa lạc).'
+      },
+      {
+        id: 'u6_ex13_10', topic: 'school', category: 'wordform', source: 'Unit 6 • Ex 13 (#10)',
+        base: 'careful', answer: ['carefully'], posHint: 'Trạng từ (adv)',
+        sentence: 'We should listen __________ when visitors talk about their school. (careful)',
+        vi: 'Chúng ta nên lắng nghe một cách chăm chú khi khách tham quan nói về trường của họ.',
+        explain: 'Bổ nghĩa cho động từ thường "listen" cần một trạng từ → <b>carefully</b> (một cách cẩn thận, chăm chú).'
+      },
+
+      // --- UNIT 5: MUSIC & ARTS - EXERCISE 14 (10 QUESTIONS) ---
+      {
+        id: 'u5_ex14_1', topic: 'arts', category: 'wordform', source: 'Unit 5 • Ex 14 (#1)',
+        base: 'compose', answer: ['composer'], posHint: 'Danh từ chỉ người (n)',
+        sentence: 'Van Cao was a famous Vietnamese __________. (compose)',
+        vi: 'Văn Cao là một nhà soạn nhạc nổi tiếng của Việt Nam.',
+        explain: 'Sau cụm "a famous Vietnamese" chỉ người → cần danh từ nghề nghiệp <b>composer</b> (nhà soạn nhạc).'
+      },
+      {
+        id: 'u5_ex14_2', topic: 'arts', category: 'wordform', source: 'Unit 5 • Ex 14 (#2)',
+        base: 'art', answer: ['artistic'], posHint: 'Tính từ (adj)',
+        sentence: 'My sister is very __________. She paints beautiful pictures. (art)',
+        vi: 'Chị gái tôi rất có khiếu nghệ thuật. Chị ấy vẽ những bức tranh tuyệt đẹp.',
+        explain: 'Sau động từ "is" và trạng từ mức độ "very" cần một tính từ → <b>artistic</b> (có tính nghệ thuật, khéo tay).'
+      },
+      {
+        id: 'u5_ex14_3', topic: 'arts', category: 'wordform', source: 'Unit 5 • Ex 14 (#3)',
+        base: 'perform', answer: ['performance'], posHint: 'Danh từ (n)',
+        sentence: 'The school music __________ lasted two hours. (perform)',
+        vi: 'Buổi biểu diễn âm nhạc của trường kéo dài hai tiếng đồng hồ.',
+        explain: 'Sau cụm danh từ "The school music" làm chủ ngữ cần danh từ chính → <b>performance</b> (buổi biểu diễn).'
+      },
+      {
+        id: 'u5_ex14_4', topic: 'arts', category: 'wordform', source: 'Unit 5 • Ex 14 (#4)',
+        base: 'tradition', answer: ['traditional'], posHint: 'Tính từ (adj)',
+        sentence: 'Water puppetry is a __________ art form in Viet Nam. (tradition)',
+        vi: 'Múa rối nước là một loại hình nghệ thuật truyền thống ở Việt Nam.',
+        explain: 'Sau mạo từ "a" và trước cụm danh từ "art form" cần một tính từ → <b>traditional</b> (truyền thống).'
+      },
+      {
+        id: 'u5_ex14_5', topic: 'arts', category: 'wordform', source: 'Unit 5 • Ex 14 (#5)',
+        base: 'invite', answer: ['invitation'], posHint: 'Danh từ (n)',
+        sentence: 'We received an __________ to the street painting festival. (invite)',
+        vi: 'Chúng tôi đã nhận được một lời mời tham dự lễ hội vẽ tranh đường phố.',
+        explain: 'Sau mạo từ "an" cần một danh từ bắt đầu bằng nguyên âm → <b>invitation</b> (lời mời, thiệp mời).'
+      },
+      {
+        id: 'u5_ex14_6', topic: 'arts', category: 'wordform', source: 'Unit 5 • Ex 14 (#6)',
+        base: 'wonderful', answer: ['wonderfully'], posHint: 'Trạng từ (adv)',
+        sentence: 'The musicians played the song __________. (wonderful)',
+        vi: 'Các nhạc công đã chơi bản nhạc một cách tuyệt vời.',
+        explain: 'Bổ nghĩa cho động từ "played" cần một trạng từ chỉ thể cách → <b>wonderfully</b> (một cách tuyệt vời).'
+      },
+      {
+        id: 'u5_ex14_7', topic: 'arts', category: 'wordform', source: 'Unit 5 • Ex 14 (#7)',
+        base: 'different', answer: ['differences'], posHint: 'Danh từ số nhiều (n)',
+        sentence: 'There are many __________ between the two photos. (different)',
+        vi: 'Có nhiều điểm khác biệt giữa hai bức ảnh.',
+        explain: 'Sau "There are many" cần một danh từ đếm được số nhiều → <b>differences</b> (những sự khác biệt).'
+      },
+      {
+        id: 'u5_ex14_8', topic: 'arts', category: 'wordform', source: 'Unit 5 • Ex 14 (#8)',
+        base: 'draw', answer: ['drawing'], posHint: 'Danh từ (n)',
+        sentence: 'The painter made a quick __________ before painting the portrait. (draw)',
+        vi: 'Người họa sĩ đã vẽ phác thảo nhanh trước khi vẽ bức chân dung.',
+        explain: 'Sau mạo từ "a" và tính từ "quick" cần một danh từ → <b>drawing</b> (bức vẽ phác thảo).'
+      },
+      {
+        id: 'u5_ex14_9', topic: 'arts', category: 'wordform', source: 'Unit 5 • Ex 14 (#9)',
+        base: 'decide', answer: ['decision'], posHint: 'Danh từ (n)',
+        sentence: 'We finally came to a __________ about the concert. (decide)',
+        vi: 'Cuối cùng chúng tôi đã đi đến một quyết định về buổi hòa nhạc.',
+        explain: 'Cụm từ cố định "come to a decision" (đi đến quyết định), sau "a" cần danh từ → <b>decision</b>.'
+      },
+      {
+        id: 'u5_ex14_10', topic: 'arts', category: 'wordform', source: 'Unit 5 • Ex 14 (#10)',
+        base: 'colour', answer: ['colourful', 'colorful'], posHint: 'Tính từ (adj)',
+        sentence: 'The exhibition showed many __________ paintings. (colour)',
+        vi: 'Cuộc triển lãm đã trưng bày nhiều bức tranh đầy màu sắc.',
+        explain: 'Trước danh từ "paintings" cần một tính từ miêu tả → <b>colourful</b> (đầy màu sắc, rực rỡ).'
+      },
+
+      // --- UNIT 2: COMMUNITY SERVICE - EXERCISE 14 (10 QUESTIONS) ---
+      {
+        id: 'u2_ex14_1', topic: 'community', category: 'wordform', source: 'Unit 2 • Ex 14 (#1)',
+        base: 'use', answer: ['useful'], posHint: 'Tính từ (adj)',
+        sentence: 'Community service is very __________ for students. (use)',
+        vi: 'Hoạt động phục vụ cộng đồng rất hữu ích cho học sinh.',
+        explain: 'Sau động từ "is" và trạng từ "very" cần một tính từ mang nghĩa tích cực → <b>useful</b> (hữu ích).'
+      },
+      {
+        id: 'u2_ex14_2', topic: 'community', category: 'wordform', source: 'Unit 2 • Ex 14 (#2)',
+        base: 'donate', answer: ['donation', 'donations'], posHint: 'Danh từ (n)',
+        sentence: 'The children were happy to receive our __________. (donate)',
+        vi: 'Bọn trẻ rất vui khi nhận được sự quyên góp của chúng tôi.',
+        explain: 'Sau tính từ sở hữu "our" cần một danh từ → <b>donation</b> (hoặc <b>donations</b> - món quà quyên góp).'
+      },
+      {
+        id: 'u2_ex14_3', topic: 'community', category: 'wordform', source: 'Unit 2 • Ex 14 (#3)',
+        base: 'volunteer', answer: ['voluntary', 'volunteer'], posHint: 'Tính từ (adj)',
+        sentence: 'A lot of young people joined the __________ activity last weekend. (volunteer)',
+        vi: 'Rất nhiều bạn trẻ đã tham gia hoạt động tình nguyện vào cuối tuần trước.',
+        explain: 'Trước danh từ "activity" cần tính từ bổ nghĩa → <b>voluntary</b> (hoặc danh từ ghép <b>volunteer</b> activity).'
+      },
+      {
+        id: 'u2_ex14_4', topic: 'community', category: 'wordform', source: 'Unit 2 • Ex 14 (#4)',
+        base: 'careful', answer: ['carefully'], posHint: 'Trạng từ (adv)',
+        sentence: 'We should work __________ when we clean the street. (careful)',
+        vi: 'Chúng ta nên làm việc một cách cẩn thận khi dọn dẹp đường phố.',
+        explain: 'Bổ nghĩa cho động từ thường "work" cần một trạng từ → <b>carefully</b> (một cách cẩn thận).'
+      },
+      {
+        id: 'u2_ex14_5', topic: 'community', category: 'wordform', source: 'Unit 2 • Ex 14 (#5)',
+        base: 'green', answer: ['greener'], posHint: 'Tính từ so sánh hơn (adj)',
+        sentence: 'The project made the neighbourhood __________ than before. (green)',
+        vi: 'Dự án đã làm cho khu dân cư xanh sạch hơn trước đây.',
+        explain: 'Có từ "than" và cấu trúc "make + O + adj (so sánh hơn)" → dùng tính từ so sánh hơn <b>greener</b> (xanh hơn).'
+      },
+      {
+        id: 'u2_ex14_6', topic: 'community', category: 'wordform', source: 'Unit 2 • Ex 14 (#6)',
+        base: 'community', answer: ['community'], posHint: 'Danh từ ghép (n)',
+        sentence: 'Our school has many __________ activities for students. (community)',
+        vi: 'Trường chúng tôi có nhiều hoạt động cộng đồng dành cho học sinh.',
+        explain: 'Cụm danh từ cố định "community activities" (các hoạt động cộng đồng) → giữ nguyên danh từ <b>community</b> đứng trước bổ nghĩa.'
+      },
+      {
+        id: 'u2_ex14_7', topic: 'community', category: 'wordform', source: 'Unit 2 • Ex 14 (#7)',
+        base: 'protect', answer: ['protection'], posHint: 'Danh từ (n)',
+        sentence: 'Recycling used paper is good for environmental __________. (protect)',
+        vi: 'Tái chế giấy đã qua sử dụng rất tốt cho việc bảo vệ môi trường.',
+        explain: 'Sau tính từ "environmental" cần một danh từ → <b>protection</b> (sự bảo vệ).'
+      },
+      {
+        id: 'u2_ex14_8', topic: 'community', category: 'wordform', source: 'Unit 2 • Ex 14 (#8)',
+        base: 'loneliness', answer: ['lonely'], posHint: 'Tính từ (adj)',
+        sentence: 'The old people felt less __________ when we visited them. (loneliness)',
+        vi: 'Những người cao tuổi cảm thấy bớt cô đơn hơn khi chúng tôi đến thăm họ.',
+        explain: 'Sau động từ tri giác "felt" và trạng từ "less" cần một tính từ → <b>lonely</b> (cô đơn).'
+      },
+      {
+        id: 'u2_ex14_9', topic: 'community', category: 'wordform', source: 'Unit 2 • Ex 14 (#9)',
+        base: 'voluntary', answer: ['volunteer'], posHint: 'Danh từ chỉ người (n)',
+        sentence: 'My brother is a helpful __________ in our Green Club. (voluntary)',
+        vi: 'Anh trai tôi là một tình nguyện viên nhiệt tình trong Câu lạc bộ Xanh của chúng tôi.',
+        explain: 'Sau mạo từ "a" và tính từ "helpful" cần một danh từ chỉ người → <b>volunteer</b> (tình nguyện viên).'
+      },
+      {
+        id: 'u2_ex14_10', topic: 'community', category: 'wordform', source: 'Unit 2 • Ex 14 (#10)',
+        base: 'present', answer: ['presentation'], posHint: 'Danh từ (n)',
+        sentence: 'We gave a short __________ about our project. (present)',
+        vi: 'Chúng tôi đã có một bài thuyết trình ngắn về dự án của mình.',
+        explain: 'Sau mạo từ "a" và tính từ "short" cần một danh từ → <b>presentation</b> (bài thuyết trình).'
+      },
+
+      // --- UNIT 3: HEALTHY LIVING - EXERCISE 13 (18 QUESTIONS) ---
+      {
+        id: 'u3_ex13_1', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#1)',
+        base: 'health', answer: ['healthy'], posHint: 'Tính từ (adj)',
+        sentence: 'Eating coloured vegetables is very __________ for children. (health)',
+        vi: 'Ăn rau củ nhiều màu sắc rất lành mạnh đối với trẻ em.',
+        explain: 'Sau động từ "is" và trạng từ "very" cần một tính từ → <b>healthy</b> (tốt cho sức khỏe, lành mạnh).'
+      },
+      {
+        id: 'u3_ex13_2', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#2)',
+        base: 'active', answer: ['activities'], posHint: 'Danh từ số nhiều (n)',
+        sentence: 'Outdoor __________ help us become active. (active)',
+        vi: 'Các hoạt động ngoài trời giúp chúng ta trở nên năng động.',
+        explain: 'Sau tính từ "Outdoor" và trước động từ chia số nhiều "help" cần danh từ số nhiều → <b>activities</b>.'
+      },
+      {
+        id: 'u3_ex13_3', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#3)',
+        base: 'fit', answer: ['fitness'], posHint: 'Danh từ (n)',
+        sentence: 'Cycling every day improves my __________. (fit)',
+        vi: 'Đạp xe mỗi ngày giúp cải thiện thể lực của tôi.',
+        explain: 'Sau tính từ sở hữu "my" cần một danh từ → <b>fitness</b> (thể lực, sự cân đối).'
+      },
+      {
+        id: 'u3_ex13_4', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#4)',
+        base: 'affect', answer: ['affect'], posHint: 'Động từ nguyên mẫu (v)',
+        sentence: 'Too much sugar can __________ your teeth. (affect)',
+        vi: 'Quá nhiều đường có thể gây ảnh hưởng xấu đến răng của bạn.',
+        explain: 'Sau động từ khuyết thiếu "can" cần một động từ nguyên mẫu → giữ nguyên <b>affect</b> (ảnh hưởng, tác động).'
+      },
+      {
+        id: 'u3_ex13_5', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#5)',
+        base: 'careful', answer: ['carefully'], posHint: 'Trạng từ (adv)',
+        sentence: 'You should wash your face __________ with clean water. (careful)',
+        vi: 'Bạn nên rửa mặt cẩn thận bằng nước sạch.',
+        explain: 'Bổ nghĩa cho động từ "wash" cần một trạng từ → <b>carefully</b> (một cách cẩn thận).'
+      },
+      {
+        id: 'u3_ex13_6', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#6)',
+        base: 'sleep', answer: ['sleepy'], posHint: 'Tính từ (adj)',
+        sentence: 'He feels __________ because he sleeps late every night. (sleep)',
+        vi: 'Cậu ấy cảm thấy buồn ngủ vì tối nào cũng thức khuya.',
+        explain: 'Sau động từ tri giác "feels" cần một tính từ chỉ trạng thái → <b>sleepy</b> (buồn ngủ).'
+      },
+      {
+        id: 'u3_ex13_7', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#7)',
+        base: 'use', answer: ['useful'], posHint: 'Tính từ (adj)',
+        sentence: 'This advice is __________ for students with acne. (use)',
+        vi: 'Lời khuyên này rất hữu ích cho những học sinh bị mụn trứng cá.',
+        explain: 'Sau động từ to be "is" cần một tính từ → <b>useful</b> (hữu ích).'
+      },
+      {
+        id: 'u3_ex13_8', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#8)',
+        base: 'ill', answer: ['illness', 'illnesses'], posHint: 'Danh từ (n)',
+        sentence: 'We should keep our surroundings clean to avoid __________. (ill)',
+        vi: 'Chúng ta nên giữ môi trường xung quanh sạch sẽ để tránh bệnh tật.',
+        explain: 'Sau ngoại động từ "avoid" cần một danh từ làm tân ngữ → <b>illness</b> (bệnh tật).'
+      },
+      {
+        id: 'u3_ex13_9', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#9)',
+        base: 'health', answer: ['healthy'], posHint: 'Tính từ (adj)',
+        sentence: 'Eating fresh fruit and fish can help us stay __________. (health)',
+        vi: 'Ăn trái cây tươi và cá có thể giúp chúng ta giữ gìn sức khỏe tốt.',
+        explain: 'Cấu trúc "stay + adj" (duy trì trạng thái nào đó) → cần tính từ <b>healthy</b> (khỏe mạnh).'
+      },
+      {
+        id: 'u3_ex13_10', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#10)',
+        base: 'active', answer: ['activities'], posHint: 'Danh từ số nhiều (n)',
+        sentence: 'Swimming and cycling are great outdoor __________. (active)',
+        vi: 'Bơi lội và đạp xe là những hoạt động ngoài trời tuyệt vời.',
+        explain: 'Chủ ngữ số nhiều "Swimming and cycling are..." và cụm "great outdoor" → cần danh từ số nhiều <b>activities</b>.'
+      },
+      {
+        id: 'u3_ex13_11', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#11)',
+        base: 'colour', answer: ['colourful', 'colorful'], posHint: 'Tính từ (adj)',
+        sentence: 'You should eat a __________ plate of food with green, red, and yellow vegetables. (colour)',
+        vi: 'Bạn nên ăn một đĩa thức ăn đầy màu sắc với các loại rau củ xanh, đỏ và vàng.',
+        explain: 'Sau mạo từ "a" và trước danh từ "plate" cần một tính từ → <b>colourful</b> (đầy màu sắc).'
+      },
+      {
+        id: 'u3_ex13_12', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#12)',
+        base: 'fit', answer: ['fitness'], posHint: 'Danh từ (n)',
+        sentence: 'Playing sports every day improves your health and __________. (fit)',
+        vi: 'Chơi thể thao mỗi ngày giúp cải thiện sức khỏe và thể lực của bạn.',
+        explain: 'Liên từ "and" nối song song với danh từ "health" sau tính từ sở hữu "your" → cần danh từ <b>fitness</b>.'
+      },
+      {
+        id: 'u3_ex13_13', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#13)',
+        base: 'weigh', answer: ['weight'], posHint: 'Danh từ (n)',
+        sentence: 'Eating too much fast food can lead to __________ gain. (weigh)',
+        vi: 'Ăn quá nhiều đồ ăn nhanh có thể dẫn đến tăng cân.',
+        explain: 'Cụm danh từ cố định "weight gain" (sự tăng cân) → dùng danh từ <b>weight</b> (cân nặng).'
+      },
+      {
+        id: 'u3_ex13_14', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#14)',
+        base: 'sunburn', answer: ['sunburnt'], posHint: 'Tính từ (adj)',
+        sentence: "Don't spend too much time in the sun without sunscreen, or your skin will get __________. (sunburn)",
+        vi: 'Đừng ở ngoài nắng quá lâu mà không thoa kem chống nắng, nếu không da bạn sẽ bị cháy nắng.',
+        explain: 'Sau động từ nối "get" cần một tính từ miêu tả tình trạng → <b>sunburnt</b> (bị cháy nắng).'
+      },
+      {
+        id: 'u3_ex13_15', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#15)',
+        base: 'sleep', answer: ['sleepy'], posHint: 'Tính từ (adj)',
+        sentence: 'The students felt __________ during the afternoon lesson because they stayed up late. (sleep)',
+        vi: 'Các học sinh cảm thấy buồn ngủ trong tiết học buổi chiều vì các em đã thức khuya.',
+        explain: 'Sau động từ "felt" cần một tính từ chỉ cảm giác → <b>sleepy</b> (buồn ngủ).'
+      },
+      {
+        id: 'u3_ex13_16', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#16)',
+        base: 'appear', answer: ['appearance'], posHint: 'Danh từ (n)',
+        sentence: 'Washing your face twice a day helps reduce the __________ of pimples. (appear)',
+        vi: 'Rửa mặt hai lần một ngày giúp làm giảm sự xuất hiện của mụn nhọt.',
+        explain: 'Cấu trúc "the + N + of" → cần danh từ <b>appearance</b> (sự xuất hiện).'
+      },
+      {
+        id: 'u3_ex13_17', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#17)',
+        base: 'use', answer: ['useful'], posHint: 'Tính từ (adj)',
+        sentence: 'The doctor gave me some __________ advice on how to avoid the flu. (use)',
+        vi: 'Bác sĩ đã cho tôi một vài lời khuyên hữu ích về cách phòng tránh bệnh cúm.',
+        explain: 'Trước danh từ không đếm được "advice" cần một tính từ bổ nghĩa → <b>useful</b> (hữu ích).'
+      },
+      {
+        id: 'u3_ex13_18', topic: 'health', category: 'wordform', source: 'Unit 3 • Ex 13 (#18)',
+        base: 'differ', answer: ['different'], posHint: 'Tính từ (adj)',
+        sentence: 'There are many __________ ways to keep fit and stay in shape. (differ)',
+        vi: 'Có rất nhiều cách khác nhau để giữ gìn sức khỏe và vóc dáng cân đối.',
+        explain: 'Sau "many" và trước danh từ "ways" cần một tính từ → <b>different</b> (khác nhau).'
+      },
+
+      // --- UNIT 4: HOBBIES - CORE WORD FORM ITEMS (5 QUESTIONS) ---
+      {
+        id: 'u4_wf_1', topic: 'hobbies', category: 'wordform', source: 'Unit 4 • Word Form',
+        base: 'collect', answer: ['collection'], posHint: 'Danh từ (n)',
+        sentence: 'My grandfather has a huge stamp __________ from many countries. (collect)',
+        vi: 'Ông tôi có một bộ sưu tập tem khổng lồ từ nhiều quốc gia.',
+        explain: 'Sau cụm "a huge stamp" cần một danh từ chỉ vật → <b>collection</b> (bộ sưu tập).'
+      },
+      {
+        id: 'u4_wf_2', topic: 'hobbies', category: 'wordform', source: 'Unit 4 • Word Form',
+        base: 'create', answer: ['creativity'], posHint: 'Danh từ (n)',
+        sentence: "Building dollhouses and making models develop children's __________. (create)",
+        vi: 'Xây nhà búp bê và làm mô hình giúp phát triển sự sáng tạo của trẻ em.',
+        explain: 'Sau sở hữu cách "children\'s" cần một danh từ → <b>creativity</b> (sự sáng tạo).'
+      },
+      {
+        id: 'u4_wf_3', topic: 'hobbies', category: 'wordform', source: 'Unit 4 • Word Form',
+        base: 'interest', answer: ['interested'], posHint: 'Tính từ (adj)',
+        sentence: 'I am very __________ in reading science fiction books in my free time. (interest)',
+        vi: 'Tôi rất hứng thú với việc đọc sách khoa học viễn tưởng vào thời gian rảnh.',
+        explain: 'Cấu trúc "be interested in + V-ing" diễn tả cảm xúc của người → dùng tính từ <b>interested</b>.'
+      },
+      {
+        id: 'u4_wf_4', topic: 'hobbies', category: 'wordform', source: 'Unit 4 • Word Form',
+        base: 'garden', answer: ['gardening'], posHint: 'Danh từ (n)',
+        sentence: '__________ is a relaxing hobby that brings families closer together. (garden)',
+        vi: 'Làm vườn là một sở thích thư giãn giúp các gia đình gắn kết với nhau hơn.',
+        explain: 'Đứng đầu câu làm chủ ngữ cho động từ "is" cần danh từ chỉ hoạt động → <b>Gardening</b> (việc làm vườn).'
+      },
+      {
+        id: 'u4_wf_5', topic: 'hobbies', category: 'wordform', source: 'Unit 4 • Word Form',
+        base: 'benefit', answer: ['beneficial'], posHint: 'Tính từ (adj)',
+        sentence: 'Having an outdoor hobby is very __________ to your mental health. (benefit)',
+        vi: 'Có một sở thích ngoài trời rất có lợi cho sức khỏe tinh thần của bạn.',
+        explain: 'Sau "is very" và đi với giới từ "to" → cần tính từ <b>beneficial</b> (có lợi).'
+      },
+
+      // --- UNIT 4: HOBBIES - EXERCISE 11 PRESENT SIMPLE (15 QUESTIONS) ---
+      {
+        id: 'u4_ex11_1', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#1)',
+        base: 'make', answer: ['makes'], posHint: 'Hiện tại đơn - Ngôi 3 số ít',
+        sentence: 'My brother __________ (make) a new model every month.',
+        vi: 'Anh trai tôi làm một mô hình mới mỗi tháng.',
+        explain: 'Dấu hiệu "every month" (thì Hiện tại đơn). Chủ ngữ "My brother" là ngôi thứ 3 số ít → động từ thêm -s: <b>makes</b>.'
+      },
+      {
+        id: 'u4_ex11_2', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#2)',
+        base: 'do', blanks: 2, answer: ['does / do'], answerParts: [['does'], ['do']], posHint: 'Câu hỏi Wh- (trợ động từ + V nguyên mẫu)',
+        sentence: 'What __________ Lan __________ (do) in her free time?',
+        vi: 'Lan làm gì vào thời gian rảnh của cô ấy?',
+        explain: 'Câu hỏi Wh- ở thì Hiện tại đơn với chủ ngữ số ít "Lan": mượn trợ động từ <b>does</b> ở ô 1 và giữ động từ nguyên mẫu <b>do</b> ở ô 2.'
+      },
+      {
+        id: 'u4_ex11_3', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#3)',
+        base: 'not use', answer: ["doesn't use", 'does not use'], posHint: 'Phủ định Hiện tại đơn (ngôi 3 số ít)',
+        sentence: 'Trang __________ (not use) plastic to build her dollhouse.',
+        vi: 'Trang không sử dụng nhựa để xây ngôi nhà búp bê của mình.',
+        explain: 'Câu phủ định thì Hiện tại đơn với chủ ngữ số ít "Trang" → dùng <b>doesn\'t use</b> (hoặc <b>does not use</b>).'
+      },
+      {
+        id: 'u4_ex11_4', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#4)',
+        base: 'start', answer: ['starts'], posHint: 'Hiện tại đơn - Ngôi 3 số ít',
+        sentence: 'Our science lesson __________ (start) at 1 p.m. on Fridays.',
+        vi: 'Tiết học khoa học của chúng tôi bắt đầu lúc 1 giờ chiều các ngày thứ Sáu.',
+        explain: 'Lịch trình cố định dùng thì Hiện tại đơn. Chủ ngữ "Our science lesson" số ít → động từ thêm -s: <b>starts</b>.'
+      },
+      {
+        id: 'u4_ex11_5', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#5)',
+        base: 'do', answer: ['do'], posHint: 'Hiện tại đơn - Chủ ngữ số nhiều',
+        sentence: 'My parents __________ (do) the gardening at weekends.',
+        vi: 'Bố mẹ tôi làm vườn vào các ngày cuối tuần.',
+        explain: 'Dấu hiệu "at weekends" (thói quen ở hiện tại). Chủ ngữ "My parents" số nhiều → động từ giữ nguyên: <b>do</b>.'
+      },
+      {
+        id: 'u4_ex11_6', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#6)',
+        base: 'collect', blanks: 2, answer: ['Does / collect'], answerParts: [['Does', 'does'], ['collect']], posHint: 'Câu hỏi Yes/No (Does + S + V nguyên mẫu)',
+        sentence: '__________ your cousin __________ (collect) coins?',
+        vi: 'Anh/em họ của bạn có sưu tầm tiền xu không?',
+        explain: 'Câu hỏi Yes/No ở thì Hiện tại đơn với chủ ngữ số ít "your cousin" → đầu câu dùng trợ động từ <b>Does</b>, động từ chính nguyên mẫu <b>collect</b>.'
+      },
+      {
+        id: 'u4_ex11_7', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#7)',
+        base: 'not like', answer: ["doesn't like", 'does not like'], posHint: 'Phủ định Hiện tại đơn (ngôi 3 số ít)',
+        sentence: 'Hoa __________ (not like) doing judo.',
+        vi: 'Hoa không thích tập võ judo.',
+        explain: 'Diễn tả sở thích ở hiện tại với chủ ngữ số ít "Hoa" ở thể phủ định → dùng <b>doesn\'t like</b> (hoặc <b>does not like</b>).'
+      },
+      {
+        id: 'u4_ex11_8', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#8)',
+        base: 'rise', answer: ['rises'], posHint: 'Hiện tại đơn - Sự thật hiển nhiên',
+        sentence: 'The sun __________ (rise) in the east.',
+        vi: 'Mặt trời mọc ở hướng đông.',
+        explain: 'Sự thật hiển nhiên dùng thì Hiện tại đơn. Chủ ngữ "The sun" số ít → động từ thêm -s: <b>rises</b>.'
+      },
+      {
+        id: 'u4_ex11_9', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#9)',
+        base: 'finish', answer: ['finishes'], posHint: 'Hiện tại đơn - Thêm -es sau -sh',
+        sentence: 'My yoga class __________ (finish) at 7 a.m.',
+        vi: 'Lớp học yoga của tôi kết thúc lúc 7 giờ sáng.',
+        explain: 'Chủ ngữ "My yoga class" số ít, động từ "finish" kết thúc bằng "-sh" nên thêm "-es" → <b>finishes</b>.'
+      },
+      {
+        id: 'u4_ex11_10', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#10)',
+        base: 'play', answer: ['play'], posHint: 'Hiện tại đơn - Chủ ngữ số nhiều',
+        sentence: 'Peter and Tom __________ (play) basketball after school.',
+        vi: 'Peter và Tom chơi bóng rổ sau giờ học.',
+        explain: 'Chủ ngữ "Peter and Tom" là 2 người (số nhiều) → động từ giữ nguyên dạng nguyên mẫu: <b>play</b>.'
+      },
+      {
+        id: 'u4_ex11_11', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#11)',
+        base: 'watch', answer: ['watches'], posHint: 'Hiện tại đơn - Thêm -es sau -ch',
+        sentence: 'Mi __________ (watch) videos about making models.',
+        vi: 'Mi xem các video về cách làm mô hình.',
+        explain: 'Chủ ngữ "Mi" số ít, động từ "watch" tận cùng bằng "-ch" nên thêm "-es" → <b>watches</b>.'
+      },
+      {
+        id: 'u4_ex11_12', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#12)',
+        base: 'not have', answer: ["don't have", 'do not have'], posHint: 'Phủ định Hiện tại đơn (chủ ngữ số nhiều)',
+        sentence: 'We __________ (not have) a horse riding club near our school.',
+        vi: 'Chúng tôi không có câu lạc bộ cưỡi ngựa nào gần trường.',
+        explain: 'Câu phủ định thì Hiện tại đơn với chủ ngữ số nhiều "We" → dùng <b>don\'t have</b> (hoặc <b>do not have</b>).'
+      },
+      {
+        id: 'u4_ex11_13', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#13)',
+        base: 'ride', blanks: 2, answer: ['Does / ride'], answerParts: [['Does', 'does'], ['ride']], posHint: 'Câu hỏi Yes/No (Does + S + V nguyên mẫu)',
+        sentence: '__________ Ann __________ (ride) a horse every Sunday?',
+        vi: 'Ann có cưỡi ngựa vào mỗi Chủ nhật không?',
+        explain: 'Dấu hiệu "every Sunday" (Hiện tại đơn). Câu hỏi Yes/No với chủ ngữ số ít "Ann" → ô 1 dùng <b>Does</b>, ô 2 nguyên mẫu <b>ride</b>.'
+      },
+      {
+        id: 'u4_ex11_14', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#14)',
+        base: 'begin', answer: ['begins'], posHint: 'Hiện tại đơn - Ngôi 3 số ít',
+        sentence: 'This programme __________ (begin) at 8:30 p.m.',
+        vi: 'Chương trình này bắt đầu vào lúc 8 giờ 30 tối.',
+        explain: 'Lịch phát sóng cố định dùng thì Hiện tại đơn. Chủ ngữ "This programme" số ít → động từ thêm -s: <b>begins</b>.'
+      },
+      {
+        id: 'u4_ex11_15', topic: 'hobbies', category: 'present_simple', source: 'Unit 4 • Ex 11 (#15)',
+        base: 'have', answer: ['have'], posHint: 'Hiện tại đơn - Chủ ngữ số nhiều',
+        sentence: 'My family members __________ (have) different hobbies.',
+        vi: 'Các thành viên trong gia đình tôi có những sở thích khác nhau.',
+        explain: 'Chủ ngữ "My family members" (các thành viên - số nhiều) → động từ giữ nguyên là <b>have</b> (không chia has).'
+      }
+    ];
+
+    // =========================================================================
+    // 3. APP STATE & PERSISTENCE
+    // =========================================================================
+    let state = {
+      topic: 'all',
+      mode: 'study',
+      streak: 0,
+      bestStreak: parseInt(localStorage.getItem('wf_best_streak') || '0', 10),
+      xp: parseInt(localStorage.getItem('wf_xp') || '0', 10),
+      soundEnabled: true,
+      survivalMode: false,
+      hearts: 3,
+      mistakes: [],
+      reviewOnlyMistakes: false,
+
+      maskForms: false,
+      maskMeaning: false,
+
+      meaningDir: 'en-vi',
+      meaningAnswered: false,
+
+      transformStyle: 'typing',
+      transformAnswered: false,
+      transformHintLevel: 0,
+
+      contextStyle: 'typing',
+      contextAnswered: false
+    };
+
+    let currentMeaningQ = null;
+    let currentTransformQ = null;
+    let currentContextQ = null;
+
+    // =========================================================================
+    // 4. AUDIO & SPEECH SYNTHESIS (SAFE & BROWSER COMPATIBLE)
+    // =========================================================================
+    let audioCtx = null;
+
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(135, now + 0.25);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+      } catch (err) {
+        // Ignore audio errors on restricted environments
+      }
+    }
+
+    function speakText(text) {
+      if (!state.soundEnabled || !text) return;
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'en-US';
+          utter.rate = 0.92;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (err) {
+        // Ignore speech synthesis errors
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const btn = document.getElementById('sound-btn');
+      if (btn) btn.textContent = state.soundEnabled ? '🔊' : '🔇';
+    }
+
+    // =========================================================================
+    // 5. GAMIFICATION & STREAK ENGINE
+    // =========================================================================
+    function getTopicLabel(topicId) {
+      const found = TOPICS.find(t => t.id === topicId);
+      return found ? found.label : topicId;
+    }
+
+    function getFilteredFamilies() {
+      return state.topic === 'all'
+        ? WORD_FAMILIES
+        : WORD_FAMILIES.filter(f => f.topic === state.topic);
+    }
+
+    function getAllWordItems() {
+      const families = getFilteredFamilies();
+      const items = [];
+      families.forEach(fam => {
+        items.push({
+          key: `${fam.id}_base`,
+          topic: fam.topic,
+          word: fam.base,
+          pos: fam.basePos,
+          vi: fam.baseVi,
+          base: fam.base,
+          basePos: fam.basePos,
+          baseVi: fam.baseVi,
+          isBase: true
+        });
+        fam.forms.forEach(f => {
+          items.push({
+            key: `${fam.id}_${f.word}`,
+            topic: fam.topic,
+            word: f.word,
+            pos: f.pos,
+            vi: f.vi,
+            base: fam.base,
+            basePos: fam.basePos,
+            baseVi: fam.baseVi,
+            isBase: false
+          });
+        });
+      });
+      return items;
+    }
+
+    function updateStatsUI() {
+      document.getElementById('streak-count').textContent = state.streak;
+      document.getElementById('best-streak-count').textContent = state.bestStreak;
+      document.getElementById('xp-count').textContent = state.xp;
+
+      const multBadge = document.getElementById('combo-multiplier');
+      const streakIcon = document.getElementById('streak-icon');
+      const streakBox = document.getElementById('streak-badge');
+
+      if (state.streak >= 6) {
+        multBadge.textContent = 'x3';
+        multBadge.classList.remove('hidden');
+        streakIcon.classList.add('animate-flame');
+        streakBox.classList.add('ring-2', 'ring-orange-400');
+      } else if (state.streak >= 3) {
+        multBadge.textContent = 'x2';
+        multBadge.classList.remove('hidden');
+        streakIcon.classList.add('animate-flame');
+        streakBox.classList.remove('ring-2', 'ring-orange-400');
+      } else {
+        multBadge.classList.add('hidden');
+        streakIcon.classList.remove('animate-flame');
+        streakBox.classList.remove('ring-2', 'ring-orange-400');
+      }
+
+      const heartsEl = document.getElementById('hearts-display');
+      const survBtn = document.getElementById('survival-toggle-btn');
+      if (state.survivalMode) {
+        const heartsStr = '❤️'.repeat(state.hearts) + '🖤'.repeat(Math.max(0, 3 - state.hearts));
+        heartsEl.textContent = heartsStr;
+        survBtn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-all bg-rose-50 border-rose-300 text-rose-700';
+      } else {
+        heartsEl.textContent = '❤️ Sinh tồn: Tắt';
+        survBtn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-all bg-white border-slate-200 text-slate-600 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-600';
+      }
+
+      const mistakeBtn = document.getElementById('review-mistakes-btn');
+      const mistakeCount = document.getElementById('mistake-count');
+      mistakeCount.textContent = state.mistakes.length;
+      if (state.mistakes.length > 0) {
+        mistakeBtn.classList.remove('hidden');
+        mistakeBtn.classList.add('inline-flex');
+      } else {
+        mistakeBtn.classList.add('hidden');
+        mistakeBtn.classList.remove('inline-flex');
+        state.reviewOnlyMistakes = false;
+      }
+    }
+
+    function registerAnswer(isCorrect, mistakeInfo) {
+      if (isCorrect) {
+        playTone('correct');
+        state.streak += 1;
+        if (state.streak > state.bestStreak) {
+          state.bestStreak = state.streak;
+          localStorage.setItem('wf_best_streak', String(state.bestStreak));
+        }
+        const mult = state.streak >= 6 ? 3 : (state.streak >= 3 ? 2 : 1);
+        state.xp += 10 * mult;
+        localStorage.setItem('wf_xp', String(state.xp));
+
+        if (mistakeInfo && mistakeInfo.key) {
+          state.mistakes = state.mistakes.filter(m => m.key !== mistakeInfo.key);
+        }
+      } else {
+        playTone('wrong');
+        state.streak = 0;
+
+        if (mistakeInfo && mistakeInfo.key) {
+          const exists = state.mistakes.some(m => m.key === mistakeInfo.key);
+          if (!exists) state.mistakes.push(mistakeInfo);
+        }
+
+        if (state.survivalMode) {
+          state.hearts -= 1;
+          if (state.hearts <= 0) {
+            state.hearts = 0;
+            updateStatsUI();
+            showGameoverModal();
+            return;
+          }
+        }
+      }
+      updateStatsUI();
+    }
+
+    function toggleSurvivalMode() {
+      state.survivalMode = !state.survivalMode;
+      state.hearts = 3;
+      state.streak = 0;
+      updateStatsUI();
+    }
+
+    function showGameoverModal() {
+      document.getElementById('modal-best-streak').textContent = `${state.bestStreak} 🔥`;
+      document.getElementById('modal-xp').textContent = `${state.xp} 💎`;
+      const modal = document.getElementById('gameover-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function restartSurvival() {
+      state.hearts = 3;
+      state.streak = 0;
+      const modal = document.getElementById('gameover-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      updateStatsUI();
+      refreshCurrentMode();
+    }
+
+    function closeGameoverModal() {
+      state.survivalMode = false;
+      state.hearts = 3;
+      const modal = document.getElementById('gameover-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      updateStatsUI();
+    }
+
+    function startMistakeReview() {
+      if (state.mistakes.length === 0) return;
+      state.reviewOnlyMistakes = !state.reviewOnlyMistakes;
+      const btn = document.getElementById('review-mistakes-btn');
+      if (state.reviewOnlyMistakes) {
+        btn.classList.add('ring-2', 'ring-rose-500', 'bg-rose-200');
+        if (state.mode === 'study') switchMode('context');
+        else refreshCurrentMode();
+      } else {
+        btn.classList.remove('ring-2', 'ring-rose-500', 'bg-rose-200');
+        refreshCurrentMode();
+      }
+    }
+
+    // =========================================================================
+    // 6. TOPIC FILTER & MODE SWITCHING
+    // =========================================================================
+    function renderTopicFilters() {
+      const container = document.getElementById('topic-filters');
+      container.innerHTML = TOPICS.map(t => {
+        const active = state.topic === t.id;
+        return `
+          <button onclick="selectTopic('${t.id}')"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border ${
+              active
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+            }">
+            ${t.icon} ${t.label}
+          </button>
+        `;
+      }).join('');
+
+      const count = getFilteredFamilies().length;
+      document.getElementById('word-count-badge').textContent = `${count} nhóm từ`;
+    }
+
+    function selectTopic(topicId) {
+      state.topic = topicId;
+      state.reviewOnlyMistakes = false;
+      const btn = document.getElementById('review-mistakes-btn');
+      if (btn) btn.classList.remove('ring-2', 'ring-rose-500', 'bg-rose-200');
+      renderTopicFilters();
+      refreshCurrentMode();
+    }
+
+    function switchMode(modeName) {
+      state.mode = modeName;
+      ['study', 'meaning', 'transform', 'context'].forEach(m => {
+        const view = document.getElementById(`view-${m}`);
+        const tab = document.getElementById(`tab-${m}`);
+        if (m === modeName) {
+          view.classList.remove('hidden');
+          tab.classList.remove('bg-white/80', 'border-transparent');
+          tab.classList.add('bg-white', 'border-indigo-600', 'shadow-md');
+        } else {
+          view.classList.add('hidden');
+          tab.classList.add('bg-white/80', 'border-transparent');
+          tab.classList.remove('bg-white', 'border-indigo-600', 'shadow-md');
+        }
+      });
+      refreshCurrentMode();
+    }
+
+    function refreshCurrentMode() {
+      if (state.mode === 'study') renderStudyTable();
+      else if (state.mode === 'meaning') nextMeaningQuestion();
+      else if (state.mode === 'transform') nextTransformQuestion();
+      else if (state.mode === 'context') nextContextQuestion();
+    }
+
+    // =========================================================================
+    // 7. MODE 1: INTERACTIVE STUDY TABLE
+    // =========================================================================
+    function toggleStudyMask(type) {
+      if (type === 'forms') {
+        state.maskForms = !state.maskForms;
+        const btn = document.getElementById('mask-forms-btn');
+        btn.className = state.maskForms
+          ? 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-indigo-600 bg-indigo-50 text-indigo-700 transition-all'
+          : 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all';
+        btn.textContent = state.maskForms ? '🙈 Đang ẩn Dạng Từ' : '👁️ Ẩn Dạng Từ (Tự dò)';
+      } else {
+        state.maskMeaning = !state.maskMeaning;
+        const btn = document.getElementById('mask-meaning-btn');
+        btn.className = state.maskMeaning
+          ? 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-indigo-600 bg-indigo-50 text-indigo-700 transition-all'
+          : 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all';
+        btn.textContent = state.maskMeaning ? '🙈 Đang ẩn Nghĩa Việt' : '👁️ Ẩn Nghĩa Việt';
+      }
+      renderStudyTable();
+    }
+
+    function renderStudyTable() {
+      const searchVal = (document.getElementById('study-search')?.value || '').trim().toLowerCase();
+      let families = getFilteredFamilies();
+
+      if (searchVal) {
+        families = families.filter(fam => {
+          const matchBase = fam.base.toLowerCase().includes(searchVal) || fam.baseVi.toLowerCase().includes(searchVal);
+          const matchForm = fam.forms.some(f => f.word.toLowerCase().includes(searchVal) || f.vi.toLowerCase().includes(searchVal));
+          return matchBase || matchForm;
+        });
+      }
+
+      const tbody = document.getElementById('study-table-body');
+      if (families.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" class="py-8 text-center text-slate-400">Không tìm thấy từ vựng phù hợp.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = families.map(fam => {
+        const formsHtml = fam.forms.map(f => {
+          const wordDisplay = state.maskForms
+            ? `<span onclick="this.textContent='${f.word} (${f.pos})'" class="cursor-pointer px-2 py-0.5 rounded bg-slate-200 text-slate-500 hover:bg-indigo-100 hover:text-indigo-700 font-mono text-xs select-none" title="Bấm để xem">•••• (${f.pos})</span>`
+            : `<span class="font-bold text-indigo-700">${f.word}</span> <span class="text-xs font-semibold text-slate-500">(${f.pos})</span>`;
+
+          const viDisplay = state.maskMeaning
+            ? `<span onclick="this.textContent=': ${f.vi}'" class="cursor-pointer text-slate-400 hover:text-slate-700 select-none" title="Bấm để xem">: ••••••</span>`
+            : `<span class="text-slate-600">: ${f.vi}</span>`;
+
+          return `
+            <div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200/90 px-2.5 py-1 rounded-xl mr-1.5 mb-1.5">
+              ${wordDisplay}
+              <span class="text-xs">${viDisplay}</span>
+              <button onclick="speakText('${f.word}')" class="text-xs text-slate-400 hover:text-indigo-600 ml-0.5" title="Nghe">🔊</button>
+            </div>
+          `;
+        }).join('');
+
+        const baseViHtml = state.maskMeaning
+          ? `<span onclick="this.textContent='${fam.baseVi}'" class="cursor-pointer text-xs text-slate-400 select-none">••••••</span>`
+          : `<div class="text-xs text-slate-500 mt-0.5">${fam.baseVi}</div>`;
+
+        return `
+          <tr class="hover:bg-indigo-50/30 transition-colors">
+            <td class="py-3.5 px-4 align-top">
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-slate-900 text-base">${fam.base}</span>
+                <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">${fam.basePos}</span>
+                <button onclick="speakText('${fam.base}')" class="text-xs text-slate-400 hover:text-indigo-600">🔊</button>
+              </div>
+              ${baseViHtml}
+            </td>
+            <td class="py-3.5 px-4 align-top">${formsHtml}</td>
+            <td class="py-3.5 px-4 align-top hidden md:table-cell text-slate-600 italic">
+              <div class="flex items-start justify-between gap-2">
+                <span>"${fam.example}"</span>
+                <button onclick="speakText(this.dataset.ex)" data-ex="${fam.example.replace(/"/g, '&quot;')}" class="text-xs text-slate-400 hover:text-indigo-600 shrink-0 mt-0.5">🔊</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. MODE 2: MEANING QUIZ (ENGLISH <-> VIETNAMESE)
+    // =========================================================================
+    function setMeaningDirection(dir) {
+      state.meaningDir = dir;
+      ['en-vi', 'vi-en', 'mix'].forEach(d => {
+        const btn = document.getElementById(`dir-${d}`);
+        btn.className = d === dir
+          ? 'px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm'
+          : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900';
+      });
+      nextMeaningQuestion();
+    }
+
+    function speakCurrentMeaningWord() {
+      if (currentMeaningQ && currentMeaningQ.targetItem) {
+        speakText(currentMeaningQ.targetItem.word);
+      }
+    }
+
+    function nextMeaningQuestion() {
+      state.meaningAnswered = false;
+      document.getElementById('meaning-feedback').classList.add('hidden');
+
+      let pool = getAllWordItems();
+      if (state.reviewOnlyMistakes) {
+        const mKeys = state.mistakes.map(m => m.key);
+        const filtered = pool.filter(item => mKeys.includes(item.key));
+        if (filtered.length > 0) pool = filtered;
+      }
+
+      const targetItem = pool[Math.floor(Math.random() * pool.length)];
+      const direction = state.meaningDir === 'mix'
+        ? (Math.random() < 0.5 ? 'en-vi' : 'vi-en')
+        : state.meaningDir;
+
+      // Build 3 unique distractors from global pool
+      const allGlobal = WORD_FAMILIES.flatMap(fam => [
+        { word: fam.base, pos: fam.basePos, vi: fam.baseVi },
+        ...fam.forms.map(f => ({ word: f.word, pos: f.pos, vi: f.vi }))
+      ]);
+
+      const distractors = [];
+      const used = new Set([`${targetItem.word}_${targetItem.pos}`]);
+      const shuffledGlobal = [...allGlobal].sort(() => Math.random() - 0.5);
+
+      for (const cand of shuffledGlobal) {
+        if (distractors.length >= 3) break;
+        const sig = `${cand.word}_${cand.pos}`;
+        if (!used.has(sig) && cand.vi !== targetItem.vi) {
+          used.add(sig);
+          distractors.push(cand);
+        }
+      }
+
+      const rawOptions = [targetItem, ...distractors].sort(() => Math.random() - 0.5);
+      currentMeaningQ = {
+        key: targetItem.key,
+        targetItem,
+        direction,
+        options: rawOptions
+      };
+
+      document.getElementById('meaning-topic-tag').textContent = getTopicLabel(targetItem.topic);
+      const speakBtn = document.getElementById('meaning-speak-btn');
+
+      if (direction === 'en-vi') {
+        document.getElementById('meaning-prompt').textContent = `${targetItem.word} (${targetItem.pos})`;
+        document.getElementById('meaning-subprompt').textContent = 'Chọn nghĩa tiếng Việt và từ loại chính xác nhất:';
+        speakBtn.classList.remove('hidden');
+        speakText(targetItem.word);
+      } else {
+        document.getElementById('meaning-prompt').textContent = `${targetItem.vi} (${targetItem.pos})`;
+        document.getElementById('meaning-subprompt').textContent = `Từ gốc: "${targetItem.base} (${targetItem.basePos})" → Chọn từ tiếng Anh tương ứng:`;
+        speakBtn.classList.add('hidden');
+      }
+
+      const optionsContainer = document.getElementById('meaning-options');
+      optionsContainer.innerHTML = rawOptions.map((opt, idx) => {
+        const label = direction === 'en-vi'
+          ? `${opt.vi} <span class="text-xs font-semibold text-slate-400">(${opt.pos})</span>`
+          : `${opt.word} <span class="text-xs font-semibold text-slate-400">(${opt.pos})</span>`;
+        return `
+          <button onclick="selectMeaningOption(${idx})" id="meaning-opt-${idx}"
+            class="flex items-center gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-left font-bold text-slate-800 transition-all">
+            <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-sm sm:text-base">${label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMeaningOption(idx) {
+      if (state.meaningAnswered || !currentMeaningQ) return;
+      state.meaningAnswered = true;
+
+      const chosen = currentMeaningQ.options[idx];
+      const target = currentMeaningQ.targetItem;
+      const isCorrect = chosen.word === target.word && chosen.pos === target.pos;
+
+      currentMeaningQ.options.forEach((opt, i) => {
+        const btn = document.getElementById(`meaning-opt-${i}`);
+        btn.disabled = true;
+        if (opt.word === target.word && opt.pos === target.pos) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (i === idx && !isCorrect) {
+          btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900', 'animate-shake');
+        }
+      });
+
+      if (currentMeaningQ.direction === 'vi-en') speakText(target.word);
+
+      registerAnswer(isCorrect, {
+        key: currentMeaningQ.key,
+        label: `${target.word} (${target.pos})`
+      });
+
+      const fb = document.getElementById('meaning-feedback');
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        fb.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div>🎉 <b>Chính xác!</b> ${target.word} (${target.pos}) = <b>${target.vi}</b> (Từ gốc: ${target.base})</div>
+            <button onclick="nextMeaningQuestion()" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">Câu tiếp ➔</button>
+          </div>
+        `;
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+        fb.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div>❌ <b>Chưa đúng!</b> Đáp án là: <b>${target.word} (${target.pos})</b> — ${target.vi}</div>
+            <button onclick="nextMeaningQuestion()" class="shrink-0 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm">Câu tiếp ➔</button>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 9. MODE 3: WORD FORM TRANSFORMER (cook (v) -> ______ (n))
+    // =========================================================================
+    function setTransformStyle(style) {
+      state.transformStyle = style;
+      document.getElementById('tf-style-typing').className = style === 'typing'
+        ? 'px-3 py-1.5 rounded-lg bg-white text-amber-700 shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900';
+      document.getElementById('tf-style-choice').className = style === 'choice'
+        ? 'px-3 py-1.5 rounded-lg bg-white text-amber-700 shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900';
+      nextTransformQuestion();
+    }
+
+    function speakCurrentTransformBase() {
+      if (currentTransformQ) speakText(currentTransformQ.baseWord);
+    }
+
+    function giveTransformHint() {
+      if (!currentTransformQ || state.transformAnswered) return;
+      state.transformHintLevel += 1;
+      const sample = currentTransformQ.validAnswers[0];
+      const revealCount = Math.min(state.transformHintLevel, Math.max(1, sample.length - 1));
+      const masked = sample.slice(0, revealCount) + '_'.repeat(Math.max(0, sample.length - revealCount));
+      document.getElementById('tf-hint-text').textContent = `Gợi ý (${sample.length} chữ cái): ${masked.split('').join(' ')}`;
+    }
+
+    function nextTransformQuestion() {
+      state.transformAnswered = false;
+      state.transformHintLevel = 0;
+      document.getElementById('tf-feedback').classList.add('hidden');
+      document.getElementById('tf-hint-text').textContent = '';
+
+      let families = getFilteredFamilies();
+      if (state.reviewOnlyMistakes) {
+        const mKeys = state.mistakes.map(m => m.key);
+        const filtered = families.filter(fam => mKeys.some(k => k.startsWith(`tf_${fam.id}_`)));
+        if (filtered.length > 0) families = filtered;
+      }
+
+      const fam = families[Math.floor(Math.random() * families.length)];
+      const chosenForm = fam.forms[Math.floor(Math.random() * fam.forms.length)];
+
+      // Collect ALL valid forms in this family that share the exact target POS
+      const matchingForms = fam.forms.filter(f => f.pos === chosenForm.pos);
+      const validAnswers = matchingForms.map(f => f.word);
+      const combinedMeanings = matchingForms.map(f => f.vi).join(' / ');
+
+      currentTransformQ = {
+        key: `tf_${fam.id}_${chosenForm.pos}`,
+        topic: fam.topic,
+        baseWord: fam.base,
+        basePos: fam.basePos,
+        baseVi: fam.baseVi,
+        targetPos: chosenForm.pos,
+        validAnswers,
+        combinedMeanings,
+        example: fam.example
+      };
+
+      document.getElementById('tf-topic-tag').textContent = getTopicLabel(fam.topic);
+      document.getElementById('tf-base-word').textContent = `${fam.base} (${fam.basePos})`;
+      document.getElementById('tf-base-meaning').textContent = fam.baseVi;
+      document.getElementById('tf-target-pos').textContent = POS_LABELS[chosenForm.pos] || `Loại từ (${chosenForm.pos})`;
+      document.getElementById('tf-target-meaning').textContent = `Nghĩa: ${combinedMeanings}`;
+
+      const typingArea = document.getElementById('tf-typing-area');
+      const choiceArea = document.getElementById('tf-choice-area');
+
+      if (state.transformStyle === 'typing') {
+        typingArea.classList.remove('hidden');
+        choiceArea.classList.add('hidden');
+        const input = document.getElementById('tf-input');
+        input.value = '';
+        input.disabled = false;
+        input.className = 'flex-1 px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-lg font-bold text-center text-slate-900 bg-white';
+        setTimeout(() => input.focus(), 50);
+      } else {
+        typingArea.classList.add('hidden');
+        choiceArea.classList.remove('hidden');
+
+        const correctWord = validAnswers[0];
+        const distractors = [];
+        const used = new Set(validAnswers.map(w => w.toLowerCase()));
+        used.add(fam.base.toLowerCase());
+
+        // Add other forms from same family with different POS first
+        fam.forms.forEach(f => {
+          if (!used.has(f.word.toLowerCase()) && distractors.length < 3) {
+            used.add(f.word.toLowerCase());
+            distractors.push(f.word);
+          }
+        });
+
+        // Fill remaining with plausible suffix variations
+        const suffixes = ['tion', 'ment', 'ful', 'less', 'ly', 'ous', 'ive', 'al', 'ing', 'ed', 'er'];
+        for (const suf of suffixes) {
+          if (distractors.length >= 3) break;
+          const fake = fam.base.replace(/e$/, '') + suf;
+          if (!used.has(fake.toLowerCase())) {
+            used.add(fake.toLowerCase());
+            distractors.push(fake);
+          }
+        }
+
+        const options = [correctWord, ...distractors].sort(() => Math.random() - 0.5);
+        currentTransformQ.choiceOptions = options;
+
+        choiceArea.innerHTML = options.map((opt, idx) => `
+          <button onclick="selectTransformChoice(${idx})" id="tf-opt-${idx}"
+            class="flex items-center gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-400 hover:bg-amber-50/40 text-left font-bold text-slate-800 transition-all">
+            <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-base sm:text-lg">${opt}</span>
+          </button>
+        `).join('');
+      }
+    }
+
+    function handleTransformSubmit() {
+      if (state.transformAnswered) {
+        nextTransformQuestion();
+        return;
+      }
+      const input = document.getElementById('tf-input');
+      const val = input.value.trim().toLowerCase();
+      if (!val) return;
+
+      const isCorrect = currentTransformQ.validAnswers.some(ans => ans.toLowerCase() === val);
+      input.disabled = true;
+      if (isCorrect) {
+        input.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+      } else {
+        input.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900', 'animate-shake');
+      }
+      finalizeTransformAnswer(isCorrect);
+    }
+
+    function selectTransformChoice(idx) {
+      if (state.transformAnswered) return;
+      const chosen = currentTransformQ.choiceOptions[idx].toLowerCase();
+      const isCorrect = currentTransformQ.validAnswers.some(ans => ans.toLowerCase() === chosen);
+
+      currentTransformQ.choiceOptions.forEach((opt, i) => {
+        const btn = document.getElementById(`tf-opt-${i}`);
+        btn.disabled = true;
+        if (currentTransformQ.validAnswers.some(ans => ans.toLowerCase() === opt.toLowerCase())) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (i === idx && !isCorrect) {
+          btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900', 'animate-shake');
+        }
+      });
+
+      finalizeTransformAnswer(isCorrect);
+    }
+
+    function finalizeTransformAnswer(isCorrect) {
+      state.transformAnswered = true;
+      speakText(currentTransformQ.validAnswers[0]);
+
+      registerAnswer(isCorrect, {
+        key: currentTransformQ.key,
+        label: `${currentTransformQ.baseWord} → (${currentTransformQ.targetPos})`
+      });
+
+      const allAccepted = currentTransformQ.validAnswers.join(' / ');
+      const fb = document.getElementById('tf-feedback');
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        fb.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-extrabold">🎉 Tuyệt vời! Đáp án chấp nhận: <b>${allAccepted}</b> (${currentTransformQ.targetPos})</div>
+              <div class="text-xs mt-1 italic">Ví dụ: "${currentTransformQ.example}"</div>
+            </div>
+            <button onclick="nextTransformQuestion()" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">Câu tiếp ➔</button>
+          </div>
+        `;
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+        fb.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-extrabold">❌ Sai rồi! Đáp án đúng là: <b>${allAccepted}</b> (${currentTransformQ.targetPos})</div>
+              <div class="text-xs mt-1 italic">Ví dụ: "${currentTransformQ.example}"</div>
+            </div>
+            <button onclick="nextTransformQuestion()" class="shrink-0 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm">Câu tiếp ➔</button>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 10. MODE 4: SENTENCE CONTEXT COMPLETION (WORD FORM + PRESENT SIMPLE)
+    // =========================================================================
+    function setContextStyle(style) {
+      state.contextStyle = style;
+      document.getElementById('ctx-style-typing').className = style === 'typing'
+        ? 'px-3 py-1.5 rounded-lg bg-white text-purple-700 shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900';
+      document.getElementById('ctx-style-choice').className = style === 'choice'
+        ? 'px-3 py-1.5 rounded-lg bg-white text-purple-700 shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900';
+      nextContextQuestion();
+    }
+
+    function giveContextHint() {
+      if (!currentContextQ || state.contextAnswered) return;
+      const firstAns = currentContextQ.answer[0];
+      const firstLetter = firstAns.charAt(0);
+      document.getElementById('ctx-hint-text').textContent =
+        `💡 Gợi ý: Cần dùng ${currentContextQ.posHint || 'từ loại phù hợp'} • Bắt đầu bằng chữ "${firstLetter}..."`;
+    }
+
+    function nextContextQuestion() {
+      state.contextAnswered = false;
+      document.getElementById('ctx-feedback').classList.add('hidden');
+      document.getElementById('ctx-hint-text').textContent = '';
+
+      const typeFilter = document.getElementById('ctx-type-filter')?.value || 'all';
+
+      let pool = state.topic === 'all'
+        ? CONTEXT_QUESTIONS
+        : CONTEXT_QUESTIONS.filter(q => q.topic === state.topic);
+
+      if (typeFilter !== 'all') {
+        const byType = pool.filter(q => q.category === typeFilter);
+        if (byType.length > 0) pool = byType;
+      }
+
+      if (state.reviewOnlyMistakes) {
+        const mistakeKeys = state.mistakes.map(m => m.key);
+        const filtered = pool.filter(q => mistakeKeys.includes(q.id));
+        if (filtered.length > 0) pool = filtered;
+      }
+
+      const q = pool[Math.floor(Math.random() * pool.length)];
+      currentContextQ = { ...q, key: q.id };
+
+      document.getElementById('ctx-topic-tag').textContent = `${getTopicLabel(q.topic)} • ${q.source || ''}`;
+
+      const badge = document.getElementById('ctx-exercise-badge');
+      const instrLabel = document.getElementById('ctx-instruction-label');
+      if (q.category === 'present_simple') {
+        badge.textContent = 'Present Simple';
+        badge.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-800';
+        instrLabel.textContent = 'Chia động từ trong ngoặc ở thì Hiện tại đơn';
+      } else {
+        badge.textContent = 'Word Form';
+        badge.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700';
+        instrLabel.textContent = 'Hoàn thành câu với dạng đúng của từ trong ngoặc';
+      }
+
+      const highlightedSentence = q.sentence.replace(/\(([^)]+)\)/g, '<span class="text-purple-600 font-extrabold">($1)</span>');
+      document.getElementById('ctx-sentence').innerHTML = highlightedSentence;
+      document.getElementById('ctx-vi-hint').textContent = `Dịch nghĩa: ${q.vi}`;
+
+      const typingArea = document.getElementById('ctx-typing-area');
+      const choiceArea = document.getElementById('ctx-choice-area');
+      const singleWrap = document.getElementById('ctx-single-input-wrap');
+      const doubleWrap = document.getElementById('ctx-double-input-wrap');
+
+      if (state.contextStyle === 'typing') {
+        typingArea.classList.remove('hidden');
+        choiceArea.classList.add('hidden');
+
+        if (q.blanks === 2) {
+          singleWrap.classList.add('hidden');
+          doubleWrap.classList.remove('hidden');
+          doubleWrap.classList.add('flex');
+          doubleWrap.classList.remove('animate-shake');
+
+          const in1 = document.getElementById('ctx-input-1');
+          const in2 = document.getElementById('ctx-input-2');
+          in1.value = '';
+          in2.value = '';
+          in1.disabled = false;
+          in2.disabled = false;
+          in1.className = 'flex-1 px-3 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-purple-500 focus:outline-none text-base sm:text-lg font-bold text-center text-slate-900 bg-white';
+          in2.className = 'flex-1 px-3 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-purple-500 focus:outline-none text-base sm:text-lg font-bold text-center text-slate-900 bg-white';
+          setTimeout(() => in1.focus(), 50);
+        } else {
+          doubleWrap.classList.add('hidden');
+          doubleWrap.classList.remove('flex');
+          singleWrap.classList.remove('hidden');
+
+          const input = document.getElementById('ctx-input');
+          input.value = '';
+          input.disabled = false;
+          input.className = 'flex-1 px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-purple-500 focus:outline-none text-lg font-bold text-center text-slate-900 bg-white';
+          setTimeout(() => input.focus(), 50);
+        }
+      } else {
+        typingArea.classList.add('hidden');
+        choiceArea.classList.remove('hidden');
+
+        const correctWord = q.answer[0];
+        const distractors = [];
+        const used = new Set([correctWord.toLowerCase()]);
+
+        if (q.category === 'present_simple') {
+          const rawVerb = q.base.replace(/^not\s+/i, '').trim();
+          const isNeg = /^not\s+/i.test(q.base);
+          let candidates = [];
+
+          if (q.blanks === 2) {
+            candidates = [
+              `do / ${rawVerb}`,
+              `does / ${rawVerb}s`,
+              `is / ${rawVerb}ing`,
+              `are / ${rawVerb}`,
+              `did / ${rawVerb}`
+            ];
+          } else if (isNeg) {
+            candidates = [
+              `don't ${rawVerb}`,
+              `doesn't ${rawVerb}`,
+              `isn't ${rawVerb}`,
+              `not ${rawVerb}`,
+              `doesn't ${rawVerb}s`
+            ];
+          } else {
+            candidates = [
+              rawVerb,
+              `${rawVerb}s`,
+              `${rawVerb}es`,
+              `${rawVerb}ing`,
+              `is ${rawVerb}`
+            ];
+          }
+
+          for (const c of candidates) {
+            if (distractors.length >= 3) break;
+            if (!used.has(c.toLowerCase())) {
+              used.add(c.toLowerCase());
+              const formatted = correctWord[0] === correctWord[0].toUpperCase()
+                ? c[0].toUpperCase() + c.slice(1)
+                : c;
+              distractors.push(formatted);
+            }
+          }
+        } else {
+          const fam = WORD_FAMILIES.find(f => f.base.toLowerCase() === q.base.toLowerCase());
+          if (fam) {
+            fam.forms.forEach(f => {
+              if (!used.has(f.word.toLowerCase()) && distractors.length < 3) {
+                used.add(f.word.toLowerCase());
+                const formatted = correctWord[0] === correctWord[0].toUpperCase()
+                  ? f.word[0].toUpperCase() + f.word.slice(1)
+                  : f.word;
+                distractors.push(formatted);
+              }
+            });
+            if (!used.has(fam.base.toLowerCase()) && distractors.length < 3) {
+              used.add(fam.base.toLowerCase());
+              const formatted = correctWord[0] === correctWord[0].toUpperCase()
+                ? fam.base[0].toUpperCase() + fam.base.slice(1)
+                : fam.base;
+              distractors.push(formatted);
+            }
+          }
+
+          const extraSuffixes = ['ly', 'ful', 'tion', 'ing', 'ed', 'ness', 'able', 's'];
+          for (const suf of extraSuffixes) {
+            if (distractors.length >= 3) break;
+            const fake = q.base.toLowerCase() + suf;
+            if (!used.has(fake)) {
+              used.add(fake);
+              const formatted = correctWord[0] === correctWord[0].toUpperCase()
+                ? fake[0].toUpperCase() + fake.slice(1)
+                : fake;
+              distractors.push(formatted);
+            }
+          }
+        }
+
+        const options = [correctWord, ...distractors].sort(() => Math.random() - 0.5);
+        currentContextQ.choiceOptions = options;
+
+        choiceArea.innerHTML = options.map((opt, idx) => `
+          <button onclick="selectContextChoice(${idx})" id="ctx-opt-${idx}"
+            class="flex items-center gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-purple-400 hover:bg-purple-50/40 text-left font-bold text-slate-800 transition-all">
+            <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-base sm:text-lg">${opt}</span>
+          </button>
+        `).join('');
+      }
+    }
+
+    function normalizeApostrophe(str) {
+      return str.trim().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    function handleContextSubmit() {
+      if (state.contextAnswered) {
+        nextContextQuestion();
+        return;
+      }
+
+      if (currentContextQ.blanks === 2) {
+        const in1 = document.getElementById('ctx-input-1');
+        const in2 = document.getElementById('ctx-input-2');
+        const v1 = normalizeApostrophe(in1.value);
+        const v2 = normalizeApostrophe(in2.value);
+        if (!v1 || !v2) return;
+
+        const ok1 = currentContextQ.answerParts[0].some(a => normalizeApostrophe(a) === v1);
+        const ok2 = currentContextQ.answerParts[1].some(a => normalizeApostrophe(a) === v2);
+        const isCorrect = ok1 && ok2;
+
+        in1.disabled = true;
+        in2.disabled = true;
+        in1.classList.add(ok1 ? 'border-emerald-500' : 'border-rose-500', ok1 ? 'bg-emerald-50' : 'bg-rose-50');
+        in2.classList.add(ok2 ? 'border-emerald-500' : 'border-rose-500', ok2 ? 'bg-emerald-50' : 'bg-rose-50');
+        if (!isCorrect) {
+          document.getElementById('ctx-double-input-wrap').classList.add('animate-shake');
+        }
+
+        finalizeContextAnswer(isCorrect);
+        return;
+      }
+
+      const input = document.getElementById('ctx-input');
+      const userVal = normalizeApostrophe(input.value);
+      if (!userVal) return;
+
+      const isCorrect = currentContextQ.answer.some(a => normalizeApostrophe(a) === userVal);
+      input.disabled = true;
+      if (isCorrect) {
+        input.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+      } else {
+        input.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900', 'animate-shake');
+      }
+
+      finalizeContextAnswer(isCorrect);
+    }
+
+    function selectContextChoice(idx) {
+      if (state.contextAnswered) return;
+      const chosen = normalizeApostrophe(currentContextQ.choiceOptions[idx]);
+      const isCorrect = currentContextQ.answer.some(a => normalizeApostrophe(a) === chosen);
+
+      currentContextQ.choiceOptions.forEach((opt, i) => {
+        const btn = document.getElementById(`ctx-opt-${i}`);
+        btn.disabled = true;
+        if (currentContextQ.answer.some(a => normalizeApostrophe(a) === normalizeApostrophe(opt))) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (i === idx && !isCorrect) {
+          btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900', 'animate-shake');
+        }
+      });
+
+      finalizeContextAnswer(isCorrect);
+    }
+
+    function finalizeContextAnswer(isCorrect) {
+      state.contextAnswered = true;
+
+      let spokenSentence = currentContextQ.sentence.replace(/\s*\([^)]+\)/g, '');
+      if (currentContextQ.blanks === 2) {
+        const parts = currentContextQ.answer[0].split('/').map(s => s.trim());
+        spokenSentence = spokenSentence.replace('__________', parts[0]).replace('__________', parts[1]);
+      } else {
+        spokenSentence = spokenSentence.replace('__________', currentContextQ.answer[0]);
+      }
+      speakText(spokenSentence);
+
+      registerAnswer(isCorrect, {
+        key: currentContextQ.key,
+        label: `Câu vận dụng (${currentContextQ.base})`
+      });
+
+      const feedback = document.getElementById('ctx-feedback');
+      feedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+
+      if (isCorrect) {
+        feedback.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        feedback.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="font-extrabold">🎉 Chính xác! Đáp án: <b>${currentContextQ.answer[0]}</b></div>
+              <div class="text-xs leading-relaxed">💡 <b>Giải thích ngữ pháp:</b> ${currentContextQ.explain}</div>
+            </div>
+            <button onclick="nextContextQuestion()" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">
+              Câu tiếp ➔
+            </button>
+          </div>
+        `;
+      } else {
+        feedback.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+        feedback.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="font-extrabold">❌ Chưa đúng rồi! Đáp án đúng là: <b>${currentContextQ.answer[0]}</b></div>
+              <div class="text-xs leading-relaxed">💡 <b>Giải thích ngữ pháp:</b> ${currentContextQ.explain}</div>
+            </div>
+            <button onclick="nextContextQuestion()" class="shrink-0 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm">
+              Câu tiếp ➔
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 11. KEYBOARD SHORTCUTS (1-4 & ENTER)
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+      if (activeTag === 'input') return;
+
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (state.mode === 'meaning' && !state.meaningAnswered) {
+          selectMeaningOption(idx);
+        } else if (state.mode === 'transform' && state.transformStyle === 'choice' && !state.transformAnswered) {
+          selectTransformChoice(idx);
+        } else if (state.mode === 'context' && state.contextStyle === 'choice' && !state.contextAnswered) {
+          selectContextChoice(idx);
+        }
+      } else if (e.key === 'Enter') {
+        if (state.mode === 'meaning' && state.meaningAnswered) nextMeaningQuestion();
+        if (state.mode === 'transform' && state.transformAnswered) nextTransformQuestion();
+        if (state.mode === 'context' && state.contextAnswered) nextContextQuestion();
+      }
+    });
+
+    // =========================================================================
+    // 12. INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStatsUI();
+      renderTopicFilters();
+      renderStudyTable();
+    });
+  </script>
+</body>
+</html>
